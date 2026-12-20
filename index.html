@@ -3,35 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BiliTrack — Simulasi Rute & Kursi Bilis UIN Jakarta (BLOCK 1)</title>
+  <title>BiliTrack — Simulasi Rute &amp; Kursi Bilis UIN Jakarta (BLOCK 1)</title>
   <style>
     /* =====================================================================
-       BiliTrack Design Tokens — Light (Day) & Dark (Night) Campus Themes
-       100% Self-Contained (No External CDN Required)
+       BiliTrack Design Tokens — Mode Siang (Day) & Mode Malam (Night)
+       100% Self-Contained Single-File HTML (Tanpa Dependensi CDN Eksternal)
        ===================================================================== */
     :root {
       --bg-canvas: #EEF3F0;
-      --bg-canvas-edge: #DFE8E2;
-      --campus-grass-a: #D7EBC9;
-      --campus-grass-b: #C4E0B4;
-      --campus-grass-stroke: #94BE89;
+      --bg-canvas-edge: #DFE7E2;
+      --campus-grass-a: #D8ECCB;
+      --campus-grass-b: #C4DFB4;
+      --campus-grass-stroke: #95BE8B;
       --plaza-fill: #E6E3DC;
       --plaza-stroke: #CBC6BA;
       --road-curb: #64748B;
       --road-asphalt: #3A4451;
-      --road-inner-spine: #465261;
+      --road-inner: #4A5665;
       --road-mark: rgba(248, 250, 252, 0.78);
-      --route-glow: rgba(16, 185, 129, 0.35);
+      --route-glow: rgba(16, 185, 129, 0.32);
       --route-dash: #6EE7B7;
+      --chevron-fill: #FDE68A;
       --water-a: #BAE6FD;
       --water-b: #7DD3FC;
       --label-ink: #0F172A;
       --label-muted: #475569;
-      --glass-bg: rgba(255, 255, 255, 0.84);
-      --glass-strong: rgba(255, 255, 255, 0.95);
-      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-strong: rgba(255, 255, 255, 0.96);
+      --glass-border: rgba(255, 255, 255, 0.78);
       --glass-line: rgba(15, 23, 42, 0.09);
-      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-bg: rgba(255, 255, 255, 0.82);
       --card-hover: rgba(255, 255, 255, 0.98);
       --text-main: #0F172A;
       --text-sub: #334155;
@@ -56,27 +57,28 @@
       --plaza-fill: #182723;
       --plaza-stroke: #263E37;
       --road-curb: #1E293B;
-      --road-asphalt: #28323D;
-      --road-inner-spine: #222B35;
+      --road-asphalt: #26313C;
+      --road-inner: #1E2832;
       --road-mark: rgba(203, 213, 225, 0.42);
-      --route-glow: rgba(56, 189, 248, 0.42);
+      --route-glow: rgba(56, 189, 248, 0.46);
       --route-dash: #67E8F9;
+      --chevron-fill: #67E8F9;
       --water-a: #0C3147;
       --water-b: #075985;
       --label-ink: #F1F5F9;
       --label-muted: #94A3B8;
-      --glass-bg: rgba(12, 23, 20, 0.84);
+      --glass-bg: rgba(12, 23, 20, 0.85);
       --glass-strong: rgba(14, 27, 23, 0.96);
       --glass-border: rgba(52, 211, 153, 0.22);
       --glass-line: rgba(148, 163, 184, 0.14);
-      --card-bg: rgba(18, 34, 29, 0.78);
-      --card-hover: rgba(25, 45, 39, 0.95);
+      --card-bg: rgba(18, 34, 29, 0.80);
+      --card-hover: rgba(25, 45, 39, 0.96);
       --text-main: #F1F5F9;
       --text-sub: #CBD5E1;
       --text-mute: #94A3B8;
-      --shadow-glass: 0 20px 48px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(45, 212, 191, 0.08);
-      --headlight-opacity: 0.82;
-      --window-glow: 0.7;
+      --shadow-glass: 0 20px 48px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(45, 212, 191, 0.09);
+      --headlight-opacity: 0.86;
+      --window-glow: 0.75;
       --watermark: rgba(226, 232, 240, 0.08);
       --pill-bg: rgba(148, 163, 184, 0.14);
     }
@@ -91,8 +93,8 @@
       overflow: hidden;
       background: var(--bg-canvas);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      transition: background-color 0.28s ease, color 0.28s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      transition: background-color 0.26s ease, color 0.26s ease;
     }
 
     .mono {
@@ -104,7 +106,7 @@
       color: inherit;
     }
 
-    /* Glass Panels */
+    /* Glassmorphism Utilities */
     .glass {
       background: var(--glass-bg);
       backdrop-filter: blur(14px) saturate(145%);
@@ -123,14 +125,14 @@
       background: var(--card-bg);
       border: 1px solid var(--glass-line);
       border-radius: 16px;
-      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .glass-card:hover {
       background: var(--card-hover);
-      border-color: rgba(16, 185, 129, 0.42);
+      border-color: rgba(16, 185, 129, 0.44);
     }
 
-    /* Full-bleed Map Viewport */
+    /* Full-Bleed Map Viewport */
     #map-viewport {
       position: fixed;
       inset: 0;
@@ -143,51 +145,37 @@
     }
     #map-viewport:active { cursor: grabbing; }
 
-    /* SVG Keyframe Animations (NO transform conflicts with JS SVG attributes!) */
-    @keyframes routeDashFlow {
-      to { stroke-dashoffset: -44; }
-    }
-    .route-flow {
-      animation: routeDashFlow 1.3s linear infinite;
-    }
-    .active-seg-flow {
-      animation: routeDashFlow 0.75s linear infinite;
-    }
-    .sim-paused .route-flow,
-    .sim-paused .active-seg-flow,
-    .sim-paused .radar-ring {
-      animation-play-state: paused;
-    }
-
+    /* Radar Ring Animation */
     @keyframes radarWave {
-      0% { r: 12px; opacity: 0.9; stroke-width: 3.5px; }
+      0% { r: 12px; opacity: 0.92; stroke-width: 3.2px; }
       100% { r: 34px; opacity: 0; stroke-width: 1px; }
     }
     .radar-ring {
       animation: radarWave 1.6s ease-out infinite;
       pointer-events: none;
     }
+    .sim-paused .radar-ring { animation-play-state: paused; }
 
     .headlight-cone {
       opacity: var(--headlight-opacity);
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
       pointer-events: none;
     }
     .window-glow {
       opacity: var(--window-glow);
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
       pointer-events: none;
     }
 
     .bldg-item {
       cursor: pointer;
-      transition: filter 0.16s ease;
+      transition: filter 0.15s ease;
     }
     .bldg-item:hover {
-      filter: brightness(1.08) drop-shadow(0 5px 10px rgba(16, 185, 129, 0.38));
+      filter: brightness(1.07) drop-shadow(0 4px 10px rgba(16, 185, 129, 0.4));
     }
     .bldg-item.is-selected {
-      filter: drop-shadow(0 0 12px rgba(2, 132, 199, 0.92)) drop-shadow(0 0 4px rgba(16, 185, 129, 0.92));
+      filter: drop-shadow(0 0 11px rgba(2, 132, 199, 0.92)) drop-shadow(0 0 4px rgba(16, 185, 129, 0.92));
     }
 
     /* =====================================================================
@@ -225,7 +213,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.55);
+      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.52);
     }
     .brand-title-row {
       display: flex;
@@ -248,7 +236,8 @@
       font-weight: 700;
       background: rgba(16, 185, 129, 0.14);
       color: #059669;
-      border: 1px solid rgba(16, 185, 129, 0.32);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      white-space: nowrap;
     }
     html[data-theme="dark"] .live-badge { color: #6EE7B7; }
     .pulse-dot {
@@ -271,10 +260,10 @@
     /* Quick Search */
     .search-wrap {
       position: relative;
-      width: 260px;
+      width: 256px;
       display: none;
     }
-    @media (min-width: 900px) {
+    @media (min-width: 960px) {
       .search-wrap { display: block; }
     }
     .search-box {
@@ -339,11 +328,11 @@
       flex-shrink: 0;
     }
 
-    /* Controls Pill */
+    /* Controls Pill (Top Right) */
     .ctrl-pill {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       padding: 6px;
       border-radius: 18px;
     }
@@ -358,54 +347,22 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: transform 0.1s ease, background-color 0.16s ease, opacity 0.16s ease;
+      transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
     }
     .btn:active { transform: scale(0.95); }
-    .btn-primary {
-      background: #059669;
-      color: #fff;
-    }
+    .btn-primary { background: #059669; color: #fff; }
     .btn-primary:hover { background: #10B981; }
-    .btn-sky {
-      background: #0284C7;
-      color: #fff;
-    }
+    .btn-sky { background: #0284C7; color: #fff; }
     .btn-sky:hover { background: #0EA5E9; }
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-main);
-    }
+    .btn-amber { background: #D97706; color: #fff; }
+    .btn-amber:hover { background: #F59E0B; }
+    .btn-ghost { background: transparent; color: var(--text-main); }
     .btn-ghost:hover { background: var(--pill-bg); }
-    .btn-icon {
-      width: 32px;
-      height: 32px;
-      padding: 0;
-    }
-    .speed-group {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px;
-      border-radius: 11px;
-      background: var(--pill-bg);
-      gap: 2px;
-    }
-    .spd-btn {
-      border: none;
-      background: transparent;
-      padding: 4px 7px;
-      border-radius: 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text-sub);
-    }
-    .spd-btn.active {
-      background: #10B981;
-      color: #fff;
-    }
+    .btn-icon { width: 32px; height: 32px; padding: 0; }
 
     /* =====================================================================
-       Sidebar (Desktop Left / Mobile Bottom Sheet)
+       Sidebar Kiri (Desktop) / Bottom Sheet (Mobile)
        ===================================================================== */
     #side-panel {
       position: fixed;
@@ -438,7 +395,7 @@
         max-height: 70vh;
         transition: height 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      #side-panel.sheet-min { height: 58px; }
+      #side-panel.sheet-min { height: 56px; }
       #side-panel.sheet-max { height: 68vh; }
       #side-panel.sheet-min .panel-tabs,
       #side-panel.sheet-min .panel-body { opacity: 0; pointer-events: none; }
@@ -463,7 +420,6 @@
     .panel-tabs {
       padding: 10px 12px 8px;
       flex-shrink: 0;
-      transition: opacity 0.16s ease;
     }
     .tab-track {
       position: relative;
@@ -500,7 +456,6 @@
       flex: 1;
       overflow-y: auto;
       padding: 0 12px 12px;
-      transition: opacity 0.16s ease;
     }
     .stack { display: flex; flex-direction: column; gap: 10px; }
     .hidden { display: none !important; }
@@ -538,13 +493,13 @@
     .st-moving { background: rgba(16, 185, 129, 0.14); color: #059669; }
     .st-dwell { background: rgba(239, 68, 68, 0.14); color: #DC2626; }
     .st-dispatch { background: rgba(2, 132, 199, 0.16); color: #0284C7; }
-    .st-standby { background: rgba(245, 158, 11, 0.16); color: #B45309; }
+    .st-parked { background: rgba(100, 116, 139, 0.22); color: #475569; }
     html[data-theme="dark"] .st-moving { color: #6EE7B7; }
     html[data-theme="dark"] .st-dwell { color: #FCA5A5; }
     html[data-theme="dark"] .st-dispatch { color: #7DD3FC; }
-    html[data-theme="dark"] .st-standby { color: #FCD34D; }
+    html[data-theme="dark"] .st-parked { color: #CBD5E1; }
 
-    /* Mini Stepper H1–H7 inside Bus Card */
+    /* Mini Stepper H1–H7 */
     .mini-stepper {
       position: relative;
       display: flex;
@@ -575,8 +530,8 @@
     .mini-dot {
       position: relative;
       z-index: 1;
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       font-size: 7.5px;
       font-weight: 800;
@@ -588,14 +543,11 @@
       color: var(--text-mute);
       cursor: pointer;
     }
-    .mini-dot.passed {
-      color: #fff;
-      border-color: transparent;
-    }
+    .mini-dot.passed { color: #fff; border-color: transparent; }
     .mini-dot.is-target {
       transform: scale(1.22);
       border-color: #F59E0B;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
     }
 
     .bus-meta {
@@ -622,36 +574,84 @@
     .bus-actions .btn.solid { color: #fff; }
 
     /* =====================================================================
-       Floating Dispatch Control Bar (Bottom Center)
+       Floating Bottom-Center Control Pill (Play/Pause, Speed, BALIK ARAH, Dispatch)
        ===================================================================== */
-    .dispatch-bar {
+    .bottom-control-pill {
       position: fixed;
-      bottom: 30px;
+      bottom: 32px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 26;
-      display: none;
+      z-index: 28;
+      display: flex;
+      flex-wrap: nowrap;
       align-items: center;
       gap: 6px;
       padding: 7px 10px;
       border-radius: 18px;
+      max-width: calc(100vw - 16px);
+      overflow-x: auto;
+    }
+    @media (max-width: 1023px) {
+      .bottom-control-pill {
+        bottom: auto;
+        top: 66px;
+        padding: 5px 8px;
+      }
+      .hide-sm { display: none !important; }
+    }
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--pill-bg);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .spd-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 7px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-sub);
+    }
+    .spd-btn.active { background: #10B981; color: #fff; }
+    .dir-btn {
+      padding: 6px 11px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    @media (min-width: 1024px) {
-      .dispatch-bar { display: flex; }
+    html[data-theme="dark"] .dir-btn { color: #6EE7B7; }
+    .dir-btn.is-cw {
+      border-color: rgba(245, 158, 11, 0.6);
+      background: rgba(245, 158, 11, 0.16);
+      color: #B45309;
     }
+    html[data-theme="dark"] .dir-btn.is-cw { color: #FCD34D; }
     .dispatch-select {
       border: 1px solid var(--glass-line);
       background: var(--card-bg);
       border-radius: 10px;
       padding: 6px 8px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       outline: none;
       cursor: pointer;
     }
 
-    /* Footer Transparency Bar */
+    /* Footer Disclaimer */
     .footer-note {
       position: fixed;
       bottom: 0;
@@ -671,7 +671,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Tooltip */
+    /* Tooltip & Popups */
     #tooltip {
       position: fixed;
       z-index: 50;
@@ -682,14 +682,12 @@
       font-size: 11.5px;
       line-height: 1.38;
     }
-
-    /* Halte Popup */
     #stop-popup {
       position: fixed;
       top: 82px;
       right: 16px;
       z-index: 35;
-      width: 270px;
+      width: 274px;
       padding: 13px;
       border-radius: 18px;
     }
@@ -738,38 +736,17 @@
       align-items: center;
       justify-content: center;
       line-height: 1.1;
-      transition: transform 0.1s ease, filter 0.12s ease;
+      transition: transform 0.1s ease;
     }
     .seat-btn:active { transform: scale(0.94); }
-    .seat-free {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: #10B981;
-      color: #059669;
-    }
+    .seat-free { background: rgba(16, 185, 129, 0.15); border-color: #10B981; color: #059669; }
     html[data-theme="dark"] .seat-free { color: #6EE7B7; }
-    .seat-prio {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: #F59E0B;
-      color: #B45309;
-    }
+    .seat-prio { background: rgba(245, 158, 11, 0.16); border-color: #F59E0B; color: #B45309; }
     html[data-theme="dark"] .seat-prio { color: #FCD34D; }
-    .seat-occ {
-      background: rgba(100, 116, 139, 0.35);
-      border-color: rgba(100, 116, 139, 0.55);
-      color: var(--text-mute);
-      cursor: not-allowed;
-    }
-    .seat-booked {
-      background: rgba(2, 132, 199, 0.24);
-      border-color: #0284C7;
-      color: #0369A1;
-    }
+    .seat-occ { background: rgba(100, 116, 139, 0.35); border-color: rgba(100, 116, 139, 0.55); color: var(--text-mute); cursor: not-allowed; }
+    .seat-booked { background: rgba(2, 132, 199, 0.24); border-color: #0284C7; color: #0369A1; }
     html[data-theme="dark"] .seat-booked { color: #7DD3FC; }
-    .seat-sel {
-      background: rgba(6, 182, 212, 0.28);
-      border-color: #06B6D4;
-      color: #0E7490;
-    }
+    .seat-sel { background: rgba(6, 182, 212, 0.28); border-color: #06B6D4; color: #0E7490; }
     html[data-theme="dark"] .seat-sel { color: #67E8F9; }
 
     /* Toast */
@@ -788,7 +765,6 @@
       pointer-events: none;
     }
 
-    /* Scrollbar */
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 99px; }
@@ -797,7 +773,7 @@
 <body>
 
   <!-- =====================================================================
-       1. FULL-BLEED 2.5D ARCHITECTURAL CAMPUS SVG (BLOCK 1 UIN JAKARTA)
+       1. FULL-BLEED 2.5D ARCHITECTURAL CAMPUS SVG (BLOCK 1 — DEFAULT CCW)
        ===================================================================== -->
   <div id="map-viewport">
     <svg id="campus-svg" viewBox="0 0 1180 780" width="100%" height="100%" style="display:block;">
@@ -813,11 +789,11 @@
 
         <!-- Headlight Cones (Night Mode) -->
         <linearGradient id="cone-bl1" x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.9" />
+          <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.92" />
           <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="cone-bl2" x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.9" />
+          <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.92" />
           <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0" />
         </linearGradient>
 
@@ -836,7 +812,7 @@
         <linearGradient id="g-fsh2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A7F3D0"/><stop offset="100%" stop-color="#059669"/></linearGradient>
         <linearGradient id="g-fdikom1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FCA5A5"/><stop offset="100%" stop-color="#B91C1C"/></linearGradient>
         <linearGradient id="g-fdikom2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E7E5E4"/><stop offset="100%" stop-color="#A8A29E"/></linearGradient>
-        <linearGradient id="g-perpusU" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#99F6E4"/><stop offset="100%" stop-color="#0D9488"/></linearGradient>
+        <linearGradient id="g-perpusU" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FBCFE8"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>
         <linearGradient id="g-perpusL" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
         <linearGradient id="g-lab" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
         <linearGradient id="g-fst" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FCA5A5"/><stop offset="100%" stop-color="#DC2626"/></linearGradient>
@@ -844,7 +820,7 @@
         <linearGradient id="g-wisma" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#D97706"/></linearGradient>
 
         <filter id="routeGlow" x="-15%" y="-15%" width="130%" height="130%">
-          <feGaussianBlur stdDeviation="4.5" result="b" />
+          <feGaussianBlur stdDeviation="4" result="b" />
           <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <filter id="softDrop" x="-25%" y="-25%" width="150%" height="150%">
@@ -856,242 +832,236 @@
         <!-- Latar Luar Kampus -->
         <rect x="-900" y="-700" width="3000" height="2400" style="fill: var(--bg-canvas)" />
 
-        <!-- Aksen Air Situ Kuru (Tenggara) -->
+        <!-- Aksen Air Situ Kuru (x: 690..825, y: 630..735) -->
         <g opacity="0.92">
-          <path d="M 800,665 Q 850,625 918,638 Q 974,650 982,704 Q 988,750 926,768 Q 860,784 812,746 Q 775,708 800,665 Z"
+          <path d="M 702,664 Q 742,626 798,638 Q 832,648 824,696 Q 814,734 756,734 Q 704,732 692,698 Q 686,678 702,664 Z"
             fill="url(#waterGrad)" style="stroke: var(--water-b)" stroke-width="2" />
-          <path d="M 826,690 Q 866,668 908,680 Q 942,692 948,720" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.45" />
-          <text x="890" y="712" text-anchor="middle" font-size="11" font-weight="700" font-style="italic" style="fill: var(--label-muted)">Situ Kuru</text>
+          <path d="M 720,676 Q 752,658 784,668 Q 804,676 802,698" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
+          <text x="758" y="692" text-anchor="middle" font-size="11" font-weight="700" font-style="italic" style="fill: var(--label-muted)">Situ Kuru</text>
         </g>
 
         <!-- Jalan Luar Kampus: Jl. Ir. H. Juanda, Jl. Ir. H. Juanda 1, Jl. Pesanggrahan -->
         <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Jl. Ir. H. Juanda -->
-          <path d="M 1095,8 L 1068,175 L 1065,455 L 1118,650 L 1152,772" style="stroke: var(--road-curb)" stroke-width="46" />
-          <path d="M 1095,8 L 1068,175 L 1065,455 L 1118,650 L 1152,772" style="stroke: var(--road-asphalt)" stroke-width="40" />
-          <path d="M 1095,8 L 1068,175 L 1065,455 L 1118,650 L 1152,772" style="stroke: var(--road-mark)" stroke-width="1.5" stroke-dasharray="10 10" />
-          <!-- Jl. Ir. H. Juanda 1 (utara) -->
-          <path d="M 895,70 L 1084,78" style="stroke: var(--road-curb)" stroke-width="22" />
-          <path d="M 895,70 L 1084,78" style="stroke: var(--road-asphalt)" stroke-width="17" />
-          <!-- Jl. Pesanggrahan (tenggara) -->
-          <path d="M 998,556 L 1138,690" style="stroke: var(--road-curb)" stroke-width="26" />
-          <path d="M 998,556 L 1138,690" style="stroke: var(--road-asphalt)" stroke-width="21" />
+          <path d="M 1068,14 L 1044,175 L 1042,462 L 1098,645 L 1138,768" style="stroke: var(--road-curb)" stroke-width="46" />
+          <path d="M 1068,14 L 1044,175 L 1042,462 L 1098,645 L 1138,768" style="stroke: var(--road-asphalt)" stroke-width="40" />
+          <path d="M 1068,14 L 1044,175 L 1042,462 L 1098,645 L 1138,768" style="stroke: var(--road-mark)" stroke-width="1.5" stroke-dasharray="10 10" />
+          <path d="M 885,90 L 1056,98" style="stroke: var(--road-curb)" stroke-width="22" />
+          <path d="M 885,90 L 1056,98" style="stroke: var(--road-asphalt)" stroke-width="17" />
+          <path d="M 970,545 L 1126,690" style="stroke: var(--road-curb)" stroke-width="26" />
+          <path d="M 970,545 L 1126,690" style="stroke: var(--road-asphalt)" stroke-width="21" />
         </g>
 
         <g font-size="10.5" font-weight="800" style="fill: var(--label-muted)" pointer-events="none">
-          <text x="1084" y="42" transform="rotate(-81 1084 42)" text-anchor="middle" font-size="9.5" letter-spacing="0.6">Ke Lebak Bulus ↑</text>
-          <text x="1072" y="340" transform="rotate(-89 1072 340)" text-anchor="middle" letter-spacing="1.8">JL. IR. H. JUANDA</text>
-          <text x="980" y="64" text-anchor="middle" font-size="8.5" letter-spacing="0.5">JL. IR. H. JUANDA 1</text>
-          <text x="1082" y="645" transform="rotate(44 1082 645)" text-anchor="middle" font-size="8.8" letter-spacing="0.7">JL. PESANGGRAHAN</text>
+          <text x="1058" y="48" transform="rotate(-82 1058 48)" text-anchor="middle" font-size="9.5" letter-spacing="0.6">↑ TO LEBAK BULUS</text>
+          <text x="1048" y="340" transform="rotate(-89 1048 340)" text-anchor="middle" letter-spacing="1.6">JL. IR. H. JUANDA</text>
+          <text x="970" y="84" text-anchor="middle" font-size="8.4" letter-spacing="0.5">JL. IR. H. JUANDA 1</text>
+          <text x="1068" y="646" transform="rotate(42 1068 646)" text-anchor="middle" font-size="8.6" letter-spacing="0.6">JL. PESANGGRAHAN</text>
         </g>
 
-        <!-- Pulau Hijau Kampus 1 (BLOCK 1) — mengitari seluruh koridor jalan -->
-        <path d="M 870,74 L 995,88 Q 1026,102 1026,155 L 1026,535 Q 1026,580 965,586 L 732,592 L 580,664 L 440,726 L 160,746 Q 48,742 36,632 Q 30,564 98,512 L 520,275 L 810,98 Q 842,74 870,74 Z"
+        <!-- Lahan Hijau Utama Kampus 1 (BLOCK 1) -->
+        <path d="M 920,104 Q 992,102 994,162 L 994,484 Q 992,576 892,580 L 668,596 L 498,648 L 332,692 L 154,700 Q 74,696 64,616 Q 58,546 118,504 L 280,438 L 442,374 L 576,304 L 686,218 L 792,142 Q 832,114 920,104 Z"
           fill="url(#grassGrad)" style="stroke: var(--campus-grass-stroke)" stroke-width="2.2" />
 
         <!-- Paving Plaza Rektorat–Auditorium -->
-        <polygon points="738,196 862,196 862,380 738,380" fill="var(--plaza-fill)" style="stroke: var(--plaza-stroke)" stroke-width="1" opacity="0.72" />
+        <polygon points="730,224 852,224 852,390 730,390" fill="var(--plaza-fill)" style="stroke: var(--plaza-stroke)" stroke-width="1" opacity="0.7" />
 
-        <!-- Jalan Penghubung Vertikal Tengah (Central Spine Road) antara 5/6/7/3 (timur) dan 8/M/9 (barat) -->
+        <!-- Jalan/Plaza Penghubung Internal Tipis (Masjid/FSH & FITK/Auditorium) -->
         <g fill="none" stroke-linecap="round">
-          <path d="M 678,242 L 678,562" style="stroke: var(--road-curb)" stroke-width="24" />
-          <path d="M 678,242 L 678,562" style="stroke: var(--road-inner-spine)" stroke-width="19" />
-          <path d="M 678,242 L 678,562" style="stroke: var(--road-mark)" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.65" />
+          <path d="M 656,282 L 656,558" style="stroke: var(--road-curb)" stroke-width="18" />
+          <path d="M 656,282 L 656,558" style="stroke: var(--road-inner)" stroke-width="13" />
+          <path d="M 656,282 L 656,558" style="stroke: var(--road-mark)" stroke-width="1.1" stroke-dasharray="5 7" opacity="0.65" />
+          <path d="M 548,478 L 656,478" style="stroke: var(--road-inner)" stroke-width="10" opacity="0.72" />
         </g>
-
-        <!-- Jalan Setapak Berlabel dari H7 menuju Masjid Al-Jami'ah & Auditorium -->
-        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M 684,230 L 748,282" stroke="#E2E8F0" stroke-width="4" stroke-dasharray="4 5" opacity="0.85" />
-          <path d="M 642,256 L 642,382" stroke="#E2E8F0" stroke-width="4" stroke-dasharray="4 5" opacity="0.85" />
-        </g>
-        <text x="633" y="328" text-anchor="end" font-size="7.5" font-weight="700" style="fill: var(--label-muted)" pointer-events="none">Akses Masjid</text>
 
         <!-- =================================================================
-             SATU SUMBER KEBENARAN: ROUTE_D (d diisi otomatis oleh JS!)
-             1. Curb  2. Aspal  3. Marka Putih  4. Centerline  5. Glow  6. Segmen Aktif
+             SATU SUMBER KEBENARAN: ROUTE_D (NATIVE CCW — Berlawanan Arah Jarum Jam!)
              ================================================================= -->
         <g id="road-layers" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path id="road-curb" style="stroke: var(--road-curb)" stroke-width="38" />
-          <path id="road-asphalt" style="stroke: var(--road-asphalt)" stroke-width="31" />
-          <path id="road-markings" style="stroke: var(--road-mark)" stroke-width="1.5" stroke-dasharray="9 10" />
-          <!-- Centerline resmi (invisible, dipakai getPointAtLength!) -->
+          <path id="road-curb" style="stroke: var(--road-curb)" stroke-width="40" />
+          <path id="road-asphalt" style="stroke: var(--road-asphalt)" stroke-width="33" />
+          <path id="road-markings" style="stroke: var(--road-mark)" stroke-width="1.4" stroke-dasharray="8 10" />
+          <!-- Centerline resmi (dipakai getPointAtLength!) -->
           <path id="bilis-route-path" stroke="transparent" stroke-width="1" />
-          <!-- Animasi neon dashes di sepanjang jalur -->
-          <path id="bilis-route-glow" style="stroke: var(--route-glow)" stroke-width="10" filter="url(#routeGlow)" />
-          <path id="bilis-route-dash" style="stroke: var(--route-dash)" stroke-width="2.6" stroke-dasharray="10 12" class="route-flow" />
-          <!-- Segmen rute aktif dari posisi bus menuju halte tujuan -->
-          <path id="bilis-active-segment" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" filter="url(#routeGlow)" class="hidden active-seg-flow" stroke-dasharray="14 8" />
+          <!-- Animasi neon flow (dashoffset digerakkan searah routeDir oleh JS!) -->
+          <path id="bilis-route-glow" style="stroke: var(--route-glow)" stroke-width="9" filter="url(#routeGlow)" />
+          <path id="bilis-route-dash" style="stroke: var(--route-dash)" stroke-width="2.6" stroke-dasharray="10 12" />
+          <!-- Highlight segmen aktif dari posisi bus menuju halte tujuan -->
+          <path id="bilis-active-segment" stroke="#F59E0B" stroke-width="5.5" stroke-linecap="round" filter="url(#routeGlow)" class="hidden" stroke-dasharray="12 8" />
         </g>
 
-        <!-- Zebra Cross near Stops (diisi JS) -->
-        <g id="crosswalks-layer"></g>
+        <!-- Chevron Panah Arah Jalan Dinamis (diperbarui setiap kali routeDir berubah!) -->
+        <g id="chevrons-layer" pointer-events="none"></g>
+
+        <!-- Zebra Cross dekat Halte -->
+        <g id="crosswalks-layer" pointer-events="none"></g>
 
         <!-- =================================================================
-             16 GEDUNG RESMI + MASJID AL-JAMI'AH + PLOT P (PERPUSTAKAAN UTAMA)
-             Semua ditempatkan dengan margin aman >= 20px dari centerline jalan!
+             16 GEDUNG RESMI + MASJID AL-JAMI'AH + P (PERPUSTAKAAN UTAMA)
+             SELURUH KOORDINAT BEBAS DARI TABRAKAN ASPAL ROUTE_D!
              ================================================================= -->
-        <!-- 1. Gedung Fak. Dirasah Islamiyah (FDI) -->
+
+        <!-- 1. Gedung Fakultas Dirasah Islamiyah (FDI) — hijau limau (x: 845..928, y: 170..232) -->
         <g class="bldg-item" data-id="1">
-          <polygon points="870,138 948,138 948,188 870,188" transform="translate(3,5)" fill="#365314" opacity="0.38" />
-          <polygon points="870,138 948,138 948,188 870,188" fill="url(#g-fdi)" stroke="#4D7C0F" stroke-width="1.4" />
-          <rect x="880" y="148" width="12" height="5" rx="1" fill="#FEF9C3" class="window-glow" />
-          <rect x="920" y="148" width="12" height="5" rx="1" fill="#FEF9C3" class="window-glow" />
-          <text x="909" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#1A2E05" pointer-events="none">1</text>
+          <polygon points="845,170 928,170 928,232 855,232 845,220" transform="translate(3,5)" fill="#365314" opacity="0.38" />
+          <polygon points="845,170 928,170 928,232 855,232 845,220" fill="url(#g-fdi)" stroke="#4D7C0F" stroke-width="1.4" />
+          <rect x="858" y="182" width="12" height="5" rx="1" fill="#FEF9C3" class="window-glow" />
+          <rect x="898" y="182" width="12" height="5" rx="1" fill="#FEF9C3" class="window-glow" />
+          <text x="888" y="206" text-anchor="middle" font-size="13" font-weight="800" fill="#1A2E05" pointer-events="none">1</text>
         </g>
 
-        <!-- 2. Gedung Rektorat (dua sayap terpisah sisi timur) -->
+        <!-- 2. Gedung Rektorat — oranye koral (dua sayap terpisah) -->
         <g class="bldg-item" data-id="2">
-          <polygon points="894,218 952,218 952,306 894,306" transform="translate(3,5)" fill="#7C2D12" opacity="0.4" />
-          <polygon points="894,332 952,332 952,424 894,424" transform="translate(3,5)" fill="#7C2D12" opacity="0.4" />
-          <polygon points="894,218 952,218 952,306 894,306" fill="url(#g-rek)" stroke="#9A3412" stroke-width="1.4" />
-          <polygon points="894,332 952,332 952,424 894,424" fill="url(#g-rek)" stroke="#9A3412" stroke-width="1.4" />
-          <rect x="906" y="232" width="14" height="5" rx="1" fill="#FEF3C7" class="window-glow" />
-          <rect x="906" y="348" width="14" height="5" rx="1" fill="#FEF3C7" class="window-glow" />
-          <text x="923" y="267" text-anchor="middle" font-size="13" font-weight="800" fill="#431407" pointer-events="none">2</text>
-          <text x="923" y="383" text-anchor="middle" font-size="13" font-weight="800" fill="#431407" pointer-events="none">2</text>
+          <polygon points="868,250 925,250 925,328 868,328" transform="translate(3,5)" fill="#7C2D12" opacity="0.38" />
+          <polygon points="868,344 925,344 925,408 868,408" transform="translate(3,5)" fill="#7C2D12" opacity="0.38" />
+          <polygon points="868,250 925,250 925,328 868,328" fill="url(#g-rek)" stroke="#9A3412" stroke-width="1.4" />
+          <polygon points="868,344 925,344 925,408 868,408" fill="url(#g-rek)" stroke="#9A3412" stroke-width="1.4" />
+          <rect x="880" y="264" width="14" height="5" rx="1" fill="#FEF3C7" class="window-glow" />
+          <rect x="880" y="358" width="14" height="5" rx="1" fill="#FEF3C7" class="window-glow" />
+          <text x="896" y="294" text-anchor="middle" font-size="13" font-weight="800" fill="#431407" pointer-events="none">2</text>
+          <text x="896" y="381" text-anchor="middle" font-size="13" font-weight="800" fill="#431407" pointer-events="none">2</text>
         </g>
 
-        <!-- 3. Gedung Auditorium Harun Nasution -->
+        <!-- 3. Gedung Auditorium — krem-rose (x: 735..826, y: 308..372) -->
         <g class="bldg-item" data-id="3">
-          <polygon points="750,276 848,276 848,358 750,358" transform="translate(3,6)" fill="#831843" opacity="0.32" />
-          <polygon points="750,276 848,276 848,358 750,358" fill="url(#g-aud)" stroke="#9D174D" stroke-width="1.3" />
-          <text x="799" y="322" text-anchor="middle" font-size="14" font-weight="800" fill="#500724" pointer-events="none">3</text>
+          <polygon points="735,308 826,308 826,372 745,372 735,362" transform="translate(3,5)" fill="#831843" opacity="0.32" />
+          <polygon points="735,308 826,308 826,372 745,372 735,362" fill="url(#g-aud)" stroke="#9D174D" stroke-width="1.3" />
+          <text x="780" y="345" text-anchor="middle" font-size="13.5" font-weight="800" fill="#500724" pointer-events="none">3</text>
         </g>
 
-        <!-- 4. Gedung FKIK -->
+        <!-- 4. Gedung FKIK — biru langit diagonal (718,274 798,216 820,242 740,300) -->
         <g class="bldg-item" data-id="4">
-          <polygon points="712,248 796,192 818,220 734,276" transform="translate(3,5)" fill="#0C4A6E" opacity="0.38" />
-          <polygon points="712,248 796,192 818,220 734,276" fill="url(#g-fkik)" stroke="#075985" stroke-width="1.3" />
-          <text x="765" y="238" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" pointer-events="none">4</text>
+          <polygon points="718,274 798,216 820,242 740,300" transform="translate(3,5)" fill="#0C4A6E" opacity="0.38" />
+          <polygon points="718,274 798,216 820,242 740,300" fill="url(#g-fkik)" stroke="#075985" stroke-width="1.3" />
+          <text x="769" y="263" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" pointer-events="none">4</text>
         </g>
 
-        <!-- 6. Gedung Fakultas Ilmu Tarbiyah & Keguruan (FITK) -->
+        <!-- 6. Gedung FITK — peach/tan (bagian atas bentuk U bersama Gd. 5) -->
         <g class="bldg-item" data-id="6">
-          <path d="M 716,426 L 892,426 L 892,458 L 844,458 L 844,450 L 750,450 L 750,468 L 716,468 Z" transform="translate(3,5)" fill="#7C2D12" opacity="0.34" />
-          <path d="M 716,426 L 892,426 L 892,458 L 844,458 L 844,450 L 750,450 L 750,468 L 716,468 Z" fill="url(#g-fitk)" stroke="#9A3412" stroke-width="1.3" />
-          <text x="804" y="446" text-anchor="middle" font-size="12.5" font-weight="800" fill="#431407" pointer-events="none">6</text>
+          <path d="M 695,422 L 895,422 L 895,460 L 852,460 L 852,448 L 732,448 L 732,460 L 695,460 Z" transform="translate(3,5)" fill="#7C2D12" opacity="0.34" />
+          <path d="M 695,422 L 895,422 L 895,460 L 852,460 L 852,448 L 732,448 L 732,460 L 695,460 Z" fill="url(#g-fitk)" stroke="#9A3412" stroke-width="1.3" />
+          <text x="795" y="440" text-anchor="middle" font-size="12.5" font-weight="800" fill="#431407" pointer-events="none">6</text>
         </g>
 
-        <!-- 5. Gedung Administrasi (sayap selatan bentuk U) -->
+        <!-- 5. Gedung Administrasi — ungu lavender (bagian bawah bentuk U) -->
         <g class="bldg-item" data-id="5">
-          <path d="M 712,468 L 750,468 L 750,486 L 860,486 L 860,458 L 910,458 L 910,516 L 712,516 Z" transform="translate(3,5)" fill="#581C87" opacity="0.34" />
-          <path d="M 712,468 L 750,468 L 750,486 L 860,486 L 860,458 L 910,458 L 910,516 L 712,516 Z" fill="url(#g-adm)" stroke="#7E22CE" stroke-width="1.3" />
-          <text x="812" y="505" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3B0764" pointer-events="none">5</text>
+          <path d="M 695,460 L 732,460 L 732,482 L 882,482 L 882,452 L 925,452 L 925,512 L 695,512 Z" transform="translate(3,5)" fill="#581C87" opacity="0.34" />
+          <path d="M 695,460 L 732,460 L 732,482 L 882,482 L 882,452 L 925,452 L 925,512 L 695,512 Z" fill="url(#g-adm)" stroke="#7E22CE" stroke-width="1.3" />
+          <text x="810" y="502" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3B0764" pointer-events="none">5</text>
         </g>
 
-        <!-- 7. Gedung Aula Madya -->
+        <!-- 7. Gedung Aula Madya — olive tan (x: 682..730, y: 378..412) -->
         <g class="bldg-item" data-id="7">
-          <polygon points="704,376 756,376 756,410 704,410" transform="translate(3,5)" fill="#3F3F1D" opacity="0.36" />
-          <polygon points="704,376 756,376 756,410 704,410" fill="url(#g-aula)" stroke="#525225" stroke-width="1.2" />
-          <text x="730" y="398" text-anchor="middle" font-size="12" font-weight="800" fill="#272711" pointer-events="none">7</text>
+          <polygon points="682,378 730,378 730,412 682,412" transform="translate(3,5)" fill="#3F3F1D" opacity="0.36" />
+          <polygon points="682,378 730,378 730,412 682,412" fill="url(#g-aula)" stroke="#525225" stroke-width="1.2" />
+          <text x="706" y="400" text-anchor="middle" font-size="12" font-weight="800" fill="#272711" pointer-events="none">7</text>
         </g>
 
-        <!-- 8. Gedung Student Center -->
+        <!-- 8. Gedung Student Center — cyan & abu-abu (x: 500..548, y: 405..475) -->
         <g class="bldg-item" data-id="8">
-          <rect x="546" y="408" width="46" height="68" rx="3" fill="#0F172A" opacity="0.32" />
-          <polygon points="543,404 589,404 589,437 543,437" fill="url(#g-sc1)" stroke="#0E7490" stroke-width="1.2" />
-          <polygon points="543,437 589,437 589,472 543,472" fill="url(#g-sc2)" stroke="#334155" stroke-width="1.2" />
-          <text x="566" y="443" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF" pointer-events="none">8</text>
+          <rect x="503" y="409" width="48" height="70" rx="3" fill="#0F172A" opacity="0.32" />
+          <polygon points="500,405 548,405 548,440 500,440" fill="url(#g-sc1)" stroke="#0E7490" stroke-width="1.2" />
+          <polygon points="500,440 548,440 548,475 500,475" fill="url(#g-sc2)" stroke="#334155" stroke-width="1.2" />
+          <text x="524" y="445" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF" pointer-events="none">8</text>
         </g>
 
-        <!-- M. Masjid Al-Jami'ah (Courtyard Kosong di Tengah, Zaitun/Emas Elegan) -->
+        <!-- M. Masjid Al-Jami'ah — courtyard berlubang olive-gold (x: 552..622, y: 382..478) -->
         <g class="bldg-item" data-id="M">
-          <path d="M 605,392 L 657,392 L 657,494 L 605,494 Z M 617,408 L 617,478 L 645,478 L 645,408 Z" fill="#422006" fill-rule="evenodd" opacity="0.34" />
-          <path d="M 602,388 L 654,388 L 654,490 L 602,490 Z M 614,404 L 614,474 L 642,474 L 642,404 Z" fill="url(#g-masjid)" fill-rule="evenodd" stroke="#713F12" stroke-width="1.4" />
-          <circle cx="628" cy="439" r="9" fill="#8C7A2F" opacity="0.24" pointer-events="none" />
-          <path d="M631 433 a5.5 5.5 0 1 0 0 11 a4.2 4.2 0 1 1 0-11z" fill="#713F12" pointer-events="none" />
-          <text x="628" y="486" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" pointer-events="none">M</text>
+          <path d="M 555,386 L 625,386 L 625,482 L 555,482 Z M 570,404 L 570,464 L 610,464 L 610,404 Z" fill="#422006" fill-rule="evenodd" opacity="0.32" />
+          <path d="M 552,382 L 622,382 L 622,478 L 552,478 Z M 567,400 L 567,460 L 607,460 L 607,400 Z" fill="url(#g-masjid)" fill-rule="evenodd" stroke="#713F12" stroke-width="1.4" />
+          <circle cx="587" cy="430" r="10" fill="#8C7A2F" opacity="0.22" pointer-events="none" />
+          <path d="M590 424 a6 6 0 1 0 0 12 a4.5 4.5 0 1 1 0-12z" fill="#713F12" pointer-events="none" />
+          <text x="587" y="474" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" pointer-events="none">M</text>
         </g>
 
-        <!-- 9. Fakultas Syariah dan Hukum (FSH) -->
+        <!-- 9. Fakultas Syariah dan Hukum (FSH) — sayap ganda mengunci oranye + hijau mint (x: 492..615, y: 490..558) -->
         <g class="bldg-item" data-id="9">
-          <g transform="translate(566,558) rotate(-28)" opacity="0.34">
-            <rect x="-42" y="-32" width="84" height="64" rx="4" fill="#0F172A" />
+          <g transform="translate(556,529) rotate(-14)" opacity="0.32">
+            <rect x="-56" y="-28" width="112" height="56" rx="4" fill="#0F172A" />
           </g>
-          <g transform="translate(563,552) rotate(-28)">
-            <path d="M -42,-32 L 4,-32 L 4,-16 L -20,-16 L -20,16 L 4,16 L 4,32 L -42,32 Z" fill="url(#g-fsh1)" stroke="#9A3412" stroke-width="1.3" />
-            <path d="M 4,-32 L 42,-32 L 42,32 L 4,32 L 4,16 L 20,16 L 20,-16 L 4,-16 Z" fill="url(#g-fsh2)" stroke="#065F46" stroke-width="1.3" />
+          <g transform="translate(553,524) rotate(-14)">
+            <path d="M -56,-28 L 4,-28 L 4,-12 L -26,-12 L -26,12 L 4,12 L 4,28 L -56,28 Z" fill="url(#g-fsh1)" stroke="#9A3412" stroke-width="1.3" />
+            <path d="M 4,-28 L 56,-28 L 56,28 L 4,28 L 4,12 L 28,12 L 28,-12 L 4,-12 Z" fill="url(#g-fsh2)" stroke="#065F46" stroke-width="1.3" />
           </g>
-          <text x="563" y="557" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A" pointer-events="none">9</text>
+          <text x="553" y="529" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A" pointer-events="none">9</text>
         </g>
 
-        <!-- 10. FDIKOM & FU (Fak. Dakwah & Ilmu Komunikasi & Fak. Ushuluddin) -->
+        <!-- 10. FDIKOM & FU — sayap ganda krem + merah marun (x: 382..480, y: 556..615) -->
         <g class="bldg-item" data-id="10">
-          <g transform="translate(442,614) rotate(-26)" opacity="0.34">
-            <rect x="-38" y="-30" width="76" height="60" rx="4" fill="#0F172A" />
+          <g transform="translate(434,590) rotate(-14)" opacity="0.32">
+            <rect x="-46" y="-26" width="92" height="52" rx="4" fill="#0F172A" />
           </g>
-          <g transform="translate(439,608) rotate(-26)">
-            <path d="M -2,-30 L 38,-30 L 38,30 L -2,30 L -2,14 L 18,14 L 18,-14 L -2,-14 Z" fill="url(#g-fdikom1)" stroke="#450A0A" stroke-width="1.3" />
-            <path d="M -38,-30 L -2,-30 L -2,-14 L -18,-14 L -18,14 L -2,14 L -2,30 L -38,30 Z" fill="url(#g-fdikom2)" stroke="#57534E" stroke-width="1.3" />
+          <g transform="translate(431,585) rotate(-14)">
+            <path d="M -46,-26 L 0,-26 L 0,-11 L -22,-11 L -22,11 L 0,11 L 0,26 L -46,26 Z" fill="url(#g-fdikom2)" stroke="#57534E" stroke-width="1.3" />
+            <path d="M 0,-26 L 46,-26 L 46,26 L 0,26 L 0,11 L 22,11 L 22,-11 L 0,-11 Z" fill="url(#g-fdikom1)" stroke="#450A0A" stroke-width="1.3" />
           </g>
-          <text x="439" y="613" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A" pointer-events="none">10</text>
+          <text x="431" y="590" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A" pointer-events="none">10</text>
         </g>
 
-        <!-- P. PERPUSTAKAAN UTAMA (eks area parkir — ikon buku terbuka!) -->
-        <g class="bldg-item" data-id="P">
-          <polygon points="368,476 472,430 502,504 398,554" transform="translate(3,6)" fill="#0F766E" opacity="0.32" />
-          <polygon points="368,476 472,430 502,504 398,554" fill="url(#g-perpusU)" stroke="#0F766E" stroke-width="1.8" />
-          <!-- Ikon Buku Terbuka -->
-          <g transform="translate(436,482)" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
-            <path d="M-10 -5 h7 a3 3 0 0 1 3 3 v10 a2 2 0 0 0 -2 -2 h-8 z" />
-            <path d="M10 -5 h-7 a3 3 0 0 0 -3 3 v10 a2 2 0 0 1 2 -2 h8 z" />
-          </g>
-          <text x="436" y="505" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F172A" pointer-events="none">P • Perpus</text>
-          <text x="436" y="517" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0F172A" pointer-events="none">Utama</text>
-        </g>
-
-        <!-- 11. Gedung Perpustakaan Lama -->
+        <!-- 11. Gedung Perpustakaan Lama — biru cerah chamfered (x: 252..332, y: 556..614) -->
         <g class="bldg-item" data-id="11">
-          <polygon points="266,574 344,548 366,604 288,630" transform="translate(3,5)" fill="#0C4A6E" opacity="0.38" />
-          <polygon points="266,574 344,548 366,604 288,630" fill="url(#g-perpusL)" stroke="#075985" stroke-width="1.3" />
-          <text x="316" y="594" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF" pointer-events="none">11</text>
+          <polygon points="260,556 324,556 332,564 332,606 324,614 260,614 252,606 252,564" transform="translate(3,5)" fill="#0C4A6E" opacity="0.36" />
+          <polygon points="260,556 324,556 332,564 332,606 324,614 260,614 252,606 252,564" fill="url(#g-perpusL)" stroke="#075985" stroke-width="1.3" />
+          <text x="292" y="590" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF" pointer-events="none">11</text>
         </g>
 
-        <!-- 12. Gedung Laboratorium -->
+        <!-- 12. Gedung Laboratorium — teal (x: 248..330, y: 498..544) -->
         <g class="bldg-item" data-id="12">
-          <polygon points="246,512 324,486 342,530 264,556" transform="translate(3,5)" fill="#134E4A" opacity="0.38" />
-          <polygon points="246,512 324,486 342,530 264,556" fill="url(#g-lab)" stroke="#115E59" stroke-width="1.3" />
-          <text x="294" y="526" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF" pointer-events="none">12</text>
+          <polygon points="248,504 322,498 330,538 256,544" transform="translate(3,5)" fill="#134E4A" opacity="0.36" />
+          <polygon points="248,504 322,498 330,538 256,544" fill="url(#g-lab)" stroke="#115E59" stroke-width="1.3" />
+          <text x="289" y="526" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF" pointer-events="none">12</text>
         </g>
 
-        <!-- 13. Gedung FST & FEB/FISIP (dua bentuk organik kembar) -->
+        <!-- 13. Fakultas Sains dan Teknologi (FST) & FEIS — kompleks merah & kuning krem (x: 132..234, y: 528..636) -->
         <g class="bldg-item" data-id="13">
-          <g transform="translate(185,622) rotate(-14)" opacity="0.34">
-            <path d="M -56,-36 L 56,-36 L 62,-8 L 52,0 L 62,18 L 48,40 L -46,40 L -62,20 L -54,0 L -62,-18 Z" fill="#0F172A" />
+          <g transform="translate(186,586) rotate(-10)" opacity="0.32">
+            <path d="M -46,-46 L 46,-46 L 52,-12 L 42,0 L 52,18 L 38,48 L -38,48 L -52,22 L -42,0 L -52,-20 Z" fill="#0F172A" />
           </g>
-          <g transform="translate(182,616) rotate(-14)">
-            <path d="M -56,-36 L 56,-36 L 62,-8 L 52,0 L 32,0 L 32,-12 L -32,-12 L -32,0 L -54,0 L -62,-18 Z" fill="url(#g-fst)" stroke="#991B1B" stroke-width="1.3" />
-            <path d="M -54,0 L -32,0 L -32,14 L 32,14 L 32,0 L 52,0 L 62,18 L 48,40 L -46,40 L -62,20 Z" fill="url(#g-feb)" stroke="#A16207" stroke-width="1.3" />
+          <g transform="translate(183,581) rotate(-10)">
+            <path d="M -46,-46 L 46,-46 L 52,-12 L 42,0 L 24,0 L 24,-14 L -24,-14 L -24,0 L -42,0 L -52,-20 Z" fill="url(#g-fst)" stroke="#991B1B" stroke-width="1.3" />
+            <path d="M -42,0 L -24,0 L -24,14 L 24,14 L 24,0 L 42,0 L 52,18 L 38,48 L -38,48 L -52,22 Z" fill="url(#g-feb)" stroke="#A16207" stroke-width="1.3" />
           </g>
-          <text x="182" y="621" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1E293B" pointer-events="none">13</text>
+          <text x="183" y="586" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1E293B" pointer-events="none">13</text>
         </g>
 
-        <!-- 14. Pump Room -->
+        <!-- P. PERPUSTAKAAN UTAMA (KOREKSI WAJIB! Blush-rose chamfered + ikon buku) -->
+        <g class="bldg-item" data-id="P">
+          <polygon points="354,460 438,460 448,472 448,534 438,546 354,546 344,534 344,472" transform="translate(3,5)" fill="#881337" opacity="0.28" />
+          <polygon points="354,460 438,460 448,472 448,534 438,546 354,546 344,534 344,472" fill="url(#g-perpusU)" stroke="#BE123C" stroke-width="1.6" />
+          <!-- Ikon Buku Terbuka -->
+          <g transform="translate(396,492)" fill="none" stroke="#881337" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+            <path d="M-11 -6 h8 a3 3 0 0 1 3 3 v11 a2 2 0 0 0 -2 -2 h-9 z" />
+            <path d="M11 -6 h-8 a3 3 0 0 0 -3 3 v11 a2 2 0 0 1 2 -2 h9 z" />
+          </g>
+          <text x="396" y="517" text-anchor="middle" font-size="8.2" font-weight="800" fill="#881337" pointer-events="none">P • Perpustakaan</text>
+          <text x="396" y="528" text-anchor="middle" font-size="8.2" font-weight="800" fill="#881337" pointer-events="none">Utama</text>
+        </g>
+
+        <!-- 14. Pump Room (x: 462..484, y: 432..452) -->
         <g class="bldg-item" data-id="14">
-          <rect x="492" y="422" width="18" height="13" rx="2" fill="#1E3A8A" stroke="#0F172A" stroke-width="1" />
-          <text x="501" y="418" text-anchor="middle" font-size="8.5" font-weight="800" style="fill: var(--label-ink)" pointer-events="none">14</text>
+          <rect x="462" y="432" width="22" height="20" rx="3" fill="#1E3A8A" stroke="#0F172A" stroke-width="1" />
+          <text x="473" y="446" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" pointer-events="none">14</text>
         </g>
 
-        <!-- 15. Gudang -->
+        <!-- 15. Gudang (x: 632..658, y: 345..368) -->
         <g class="bldg-item" data-id="15">
-          <rect x="-12" y="-7" width="24" height="14" rx="2" transform="translate(572,334) rotate(-30)" fill="#94A3B8" stroke="#475569" stroke-width="1" />
-          <text x="572" y="320" text-anchor="middle" font-size="8.5" font-weight="800" style="fill: var(--label-ink)" pointer-events="none">15</text>
+          <rect x="632" y="345" width="26" height="23" rx="3" fill="#64748B" stroke="#334155" stroke-width="1" />
+          <text x="645" y="360" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" pointer-events="none">15</text>
         </g>
 
-        <!-- 16. Wisma Usaha (luar tenggara selatan rute) -->
+        <!-- 16. Wisma Usaha (tenggara luar kampus: x: 998..1058, y: 575..648) -->
         <g class="bldg-item" data-id="16">
-          <polygon points="996,594 1048,618 1024,678 972,654" transform="translate(3,5)" fill="#78350F" opacity="0.34" />
-          <polygon points="996,594 1048,618 1024,678 972,654" fill="url(#g-wisma)" stroke="#B45309" stroke-width="1.3" />
-          <text x="1010" y="640" text-anchor="middle" font-size="13" font-weight="800" fill="#78350F" pointer-events="none">16</text>
+          <polygon points="1008,575 1058,592 1044,648 994,630" transform="translate(3,5)" fill="#78350F" opacity="0.34" />
+          <polygon points="1008,575 1058,592 1044,648 994,630" fill="url(#g-wisma)" stroke="#B45309" stroke-width="1.3" />
+          <text x="1026" y="616" text-anchor="middle" font-size="13" font-weight="800" fill="#78350F" pointer-events="none">16</text>
         </g>
 
         <!-- Pepohonan Berlapis -->
-        <g id="trees-layer"></g>
+        <g id="trees-layer" pointer-events="none"></g>
 
         <!-- Watermark Kartografi -->
-        <text x="772" y="622" text-anchor="middle" font-size="24" font-weight="800" font-style="italic" style="fill: var(--watermark)" letter-spacing="4" pointer-events="none">BLOCK 1</text>
+        <text x="748" y="618" text-anchor="middle" font-size="22" font-weight="800" font-style="italic" style="fill: var(--watermark)" letter-spacing="4" pointer-events="none">BLOCK 1</text>
 
-        <!-- Halte H1–H7 (dihitung otomatis dari getPointAtLength!) -->
+        <!-- Halte H1–H7 (dihitung otomatis dari ROUTE_D) -->
         <g id="stops-layer"></g>
 
         <!-- Radar Pulse Halte saat Bus Tiba / Tujuan -->
@@ -1122,7 +1092,7 @@
       <div>
         <div class="brand-title-row">
           <h1 class="brand-title">BiliTrack</h1>
-          <span class="live-badge"><span class="pulse-dot"></span><span id="live-text">2 Armada Aktif</span></span>
+          <span class="live-badge"><span class="pulse-dot"></span><span id="live-status-text">2/2 Beroperasi • Arah CCW</span></span>
         </div>
         <div class="brand-sub">UIN Syarif Hidayatullah Jakarta • <strong>BLOCK 1</strong> • <span id="fps-text" class="mono">60 FPS</span></div>
       </div>
@@ -1138,27 +1108,14 @@
       <div id="search-results" class="glass-strong search-results hidden"></div>
     </div>
 
-    <!-- Simulation & View Controls -->
+    <!-- View & Theme Controls -->
     <div class="glass ctrl-pill">
-      <button id="btn-play" class="btn btn-primary" title="Putar / Jeda">
-        <svg id="ico-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-        <svg id="ico-play" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        <span id="txt-play">Jeda</span>
-      </button>
-
-      <div class="speed-group" aria-label="Kecepatan simulasi">
-        <button data-spd="0.5" class="spd-btn">0.5x</button>
-        <button data-spd="1" class="spd-btn active">1x</button>
-        <button data-spd="2" class="spd-btn">2x</button>
-        <button data-spd="4" class="spd-btn">4x</button>
-      </div>
-
       <button id="btn-zoom-in" class="btn btn-ghost btn-icon" title="Zoom In">+</button>
       <button id="btn-zoom-out" class="btn btn-ghost btn-icon" title="Zoom Out">−</button>
       <button id="btn-zoom-reset" class="btn btn-ghost btn-icon" title="Reset View">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M3 12h3m12 0h3M12 3v3m0 12v3"/></svg>
       </button>
-      <button id="btn-theme" class="btn btn-ghost btn-icon" title="Ganti Tema Siang/Malam">
+      <button id="btn-theme" class="btn btn-ghost btn-icon" title="Ganti Mode Siang / Malam">
         <svg id="ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <svg id="ico-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
@@ -1193,44 +1150,62 @@
   </aside>
 
   <!-- =====================================================================
-       4. FLOATING DISPATCH CONTROL BAR (Bottom Center)
+       4. FLOATING BOTTOM-CENTER CONTROL PILL
+          Play/Pause, Speed (0.5x/1x/2x), SAKELAR BALIK ARAH (↺ CCW ⇄ ↻ CW), Dispatch
        ===================================================================== -->
-  <div class="glass dispatch-bar" aria-label="Kontrol kirim rute cepat">
-    <select id="disp-bus" class="dispatch-select" title="Pilih armada">
-      <option value="BL-01">BL-01 (Emerald)</option>
-      <option value="BL-02">BL-02 (Sky Blue)</option>
+  <div class="glass bottom-control-pill" aria-label="Kontrol simulasi rute">
+    <button id="btn-play" class="btn btn-primary" title="Putar / Jeda">
+      <svg id="ico-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      <svg id="ico-play" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <span id="txt-play">Jeda</span>
+    </button>
+
+    <div class="speed-group" aria-label="Kecepatan simulasi">
+      <button data-spd="0.5" class="spd-btn">0.5x</button>
+      <button data-spd="1" class="spd-btn active">1x</button>
+      <button data-spd="2" class="spd-btn">2x</button>
+    </div>
+
+    <!-- TOMBOL SAKELAR BALIK ARAH RUTE (CCW <-> CW) -->
+    <button id="btn-toggle-dir" class="dir-btn" title="Balik arah putaran rute Bilis">
+      ↺ CCW (Asli UIN)
+    </button>
+
+    <span class="hide-sm" style="width:1px;height:20px;background:var(--glass-line);flex-shrink:0;"></span>
+
+    <select id="disp-bus" class="dispatch-select hide-sm" title="Pilih armada">
+      <option value="BL-01">BL-01</option>
+      <option value="BL-02">BL-02</option>
     </select>
-    <span style="font-size:11px;font-weight:700;color:var(--text-mute)">→</span>
-    <select id="disp-stop" class="dispatch-select" title="Pilih halte tujuan">
-      <option value="H1">H1 • Gerbang & Rektorat</option>
-      <option value="H2">H2 • FITK & Admin</option>
-      <option value="H3">H3 • FSH</option>
-      <option value="H4">H4 • FDIKOM & FU</option>
-      <option value="H5" selected>H5 • FST & Perpus Lama</option>
-      <option value="H6">H6 • Perpus Utama</option>
-      <option value="H7">H7 • Masjid & Auditorium</option>
+    <span class="hide-sm" style="font-size:11px;font-weight:700;color:var(--text-mute)">→</span>
+    <select id="disp-stop" class="dispatch-select hide-sm" title="Pilih halte tujuan">
+      <option value="H1">H1 • Gerbang &amp; Rektorat</option>
+      <option value="H2">H2 • Auditorium &amp; FKIK</option>
+      <option value="H3">H3 • Masjid &amp; SC</option>
+      <option value="H4">H4 • Perpus Utama (P)</option>
+      <option value="H5" selected>H5 • FST (Gd. 13)</option>
+      <option value="H6">H6 • Perpus Lama &amp; FDIKOM</option>
+      <option value="H7">H7 • FSH &amp; Admin</option>
     </select>
-    <button id="btn-dispatch" class="btn btn-sky">Jalankan ke Tujuan</button>
-    <button id="btn-autoloop" class="btn btn-ghost">Putar Penuh</button>
-    <button id="btn-follow-toggle" class="btn btn-ghost">Ikuti Kamera</button>
+    <button id="btn-dispatch" class="btn btn-sky hide-sm">Kirim</button>
   </div>
 
   <!-- =====================================================================
-       5. STOP CLICK POPUP (Dispatch BL-01 / BL-02 ke Halte Ini)
+       5. STOP POPUP (Dispatch BL-01 / BL-02)
        ===================================================================== -->
   <div id="stop-popup" class="glass-strong hidden">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;">
       <div>
         <span id="sp-badge" class="mono" style="display:inline-block;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;color:#fff;background:#059669">H1</span>
-        <div id="sp-name" style="font-size:13.5px;font-weight:800;margin-top:4px;">Gerbang Utama & Rektorat</div>
-        <div id="sp-desc" style="font-size:11px;color:var(--text-mute)">Gedung 1 & 2</div>
+        <div id="sp-name" style="font-size:13.5px;font-weight:800;margin-top:4px;">Gerbang Utama &amp; Rektorat</div>
+        <div id="sp-desc" style="font-size:11px;color:var(--text-mute)">Gd. 1 &amp; 2</div>
       </div>
       <button id="sp-close" class="btn btn-ghost btn-icon" style="width:26px;height:26px;">✕</button>
     </div>
     <div id="sp-etas" style="font-size:11px;margin-bottom:10px;display:flex;flex-direction:column;gap:4px;"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-      <button id="sp-send-1" class="btn btn-primary" style="font-size:10.5px;padding:7px 6px;">Kirim BL-01 ke Sini</button>
-      <button id="sp-send-2" class="btn btn-sky" style="font-size:10.5px;padding:7px 6px;">Kirim BL-02 ke Sini</button>
+      <button id="sp-send-1" class="btn btn-primary" style="font-size:10.5px;padding:7px 6px;">Kirim BL-01</button>
+      <button id="sp-send-2" class="btn btn-sky" style="font-size:10.5px;padding:7px 6px;">Kirim BL-02</button>
     </div>
   </div>
 
@@ -1242,25 +1217,25 @@
       <span id="tt-id" class="mono" style="padding:2px 6px;border-radius:6px;font-size:10px;font-weight:800;color:#fff">P</span>
       <span id="tt-name" style="font-weight:800;font-size:11.5px;">Perpustakaan Utama</span>
     </div>
-    <div id="tt-sub" style="font-size:10.5px;color:var(--text-mute)">Halte terdekat: H6</div>
+    <div id="tt-sub" style="font-size:10.5px;color:var(--text-mute)">Halte terdekat: H4</div>
   </div>
 
   <!-- =====================================================================
-       7. MODAL DENAH 16 KURSI INTERAKTIF (K01–K16)
+       7. MODAL DENAH KABIN EV 16 KURSI (K01–K16)
        ===================================================================== -->
   <div id="seat-modal" class="modal-backdrop hidden">
     <div class="glass-strong modal-box">
       <div style="padding:14px 18px;border-bottom:1px solid var(--glass-line);display:flex;align-items:center;justify-content:space-between;">
         <div>
           <h3 id="sm-title" style="margin:0;font-size:14.5px;font-weight:800;">Denah Kabin BL-01</h3>
-          <div style="font-size:11px;color:var(--text-mute)">Klik kursi kosong untuk reservasi simulasi</div>
+          <div style="font-size:11px;color:var(--text-mute)">Klik kursi kosong untuk simulasi reservasi</div>
         </div>
         <button id="sm-close" class="btn btn-ghost btn-icon">✕</button>
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:10.5px;font-weight:700;color:var(--text-sub);">
           <span style="display:flex;align-items:center;gap:4px;"><span style="width:11px;height:11px;border-radius:3px;background:rgba(16,185,129,0.2);border:1.5px solid #10B981;"></span>Kosong</span>
-          <span style="display:flex;align-items:center;gap:4px;"><span style="width:11px;height:11px;border-radius:3px;background:rgba(245,158,11,0.2);border:1.5px solid #F59E0B;"></span>Prioritas</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:11px;height:11px;border-radius:3px;background:rgba(245,158,11,0.2);border:1.5px solid #F59E0B;"></span>Prioritas (K01–K02)</span>
           <span style="display:flex;align-items:center;gap:4px;"><span style="width:11px;height:11px;border-radius:3px;background:rgba(100,116,139,0.45);border:1.5px solid #64748B;"></span>Terisi</span>
           <span style="display:flex;align-items:center;gap:4px;"><span style="width:11px;height:11px;border-radius:3px;background:rgba(2,132,199,0.25);border:1.5px solid #0284C7;"></span>Reservasi</span>
         </div>
@@ -1290,7 +1265,7 @@
 
   <!-- Footer Note -->
   <footer class="footer-note">
-    Data posisi GPS, ETA &amp; okupansi kursi merupakan simulasi lokal — bukan sensor IoT resmi UIN Jakarta
+    Data simulasi prototipe • Referensi denah: Website resmi UIN Jakarta &amp; OpenStreetMap
   </footer>
 
   <script>
@@ -1298,171 +1273,34 @@
       "use strict";
 
       /* =====================================================================
-         1. SATU SUMBER KEBENARAN: ROUTE_D (Tertutup, Smooth Bezier, Bebas Gedung)
+         1. SATU SUMBER KEBENARAN: ROUTE_D (NATIVE CCW — Berlawanan Jarum Jam)
+            Koordinat presisi mengelilingi seluruh gedung tanpa tabrakan!
          ===================================================================== */
-      const ROUTE_D = [
-        "M 995 155",
-        "L 995 510",
-        "Q 995 562 940 562",
-        "L 720 562",
-        "Q 680 562 645 588",
-        "L 585 630",
-        "Q 520 676 445 695",
-        "L 380 712",
-        "Q 335 718 280 718",
-        "L 160 718",
-        "Q 58 718 58 625",
-        "Q 58 566 115 535",
-        "L 520 310",
-        "L 855 124",
-        "Q 910 95 955 104",
-        "Q 995 112 995 155",
-        "Z"
-      ].join(" ");
+      const ROUTE_D = "M 965 200 L 965 162 Q 965 128 925 130 L 855 142 Q 825 148 798 168 L 690 250 L 580 335 L 445 405 L 285 468 Q 145 516 112 552 Q 85 588 96 632 Q 108 672 162 672 L 330 664 L 495 620 L 665 568 L 885 552 Q 962 548 965 478 L 965 200 Z";
 
-      const ROUTE_PATH_IDS = [
+      [
         "road-curb",
         "road-asphalt",
         "road-markings",
         "bilis-route-path",
         "bilis-route-glow",
         "bilis-route-dash"
-      ];
-      ROUTE_PATH_IDS.forEach((id) => {
+      ].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.setAttribute("d", ROUTE_D);
       });
 
       const routePath = document.getElementById("bilis-route-path");
+      const dashPath = document.getElementById("bilis-route-dash");
       const activeSegEl = document.getElementById("bilis-active-segment");
       const totalLen = routePath.getTotalLength();
 
-      // Safe tangent & position sampler with wrap-around
-      function sampleAtDist(dist) {
-        const d = ((dist % totalLen) + totalLen) % totalLen;
-        const p1 = routePath.getPointAtLength(d);
-        const p2 = routePath.getPointAtLength((d + 3) % totalLen);
-        const angleDeg = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
-        return { x: p1.x, y: p1.y, angleDeg, dist: d };
-      }
-
-      // Forward distance along loop (clockwise)
-      function forwardDist(fromD, toD) {
-        return ((toD - fromD) % totalLen + totalLen) % totalLen;
-      }
-
-      // Build polyline path string for active segment between two distances
-      function buildSegmentD(fromD, toD) {
-        const span = forwardDist(fromD, toD);
-        if (span < 4) return "";
-        const steps = Math.max(8, Math.ceil(span / 18));
-        let d = "";
-        for (let i = 0; i <= steps; i++) {
-          const dist = (fromD + (span * i) / steps) % totalLen;
-          const pt = routePath.getPointAtLength(dist);
-          d += (i === 0 ? "M " : "L ") + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + " ";
-        }
-        return d;
-      }
-
       /* =====================================================================
-         2. DATA RESMI: 7 HALTE (OTOMATIS DARI getPointAtLength) & 18 GEDUNG
+         2. STATE GLOBAL (routeDir = +1 CCW [DEFAULT] | -1 CW)
          ===================================================================== */
-      const STOPS = [
-        { id: "H1", name: "Gerbang Utama & Rektorat", desc: "Gedung 1 (FDI) & 2 (Rektorat)", color: "#10B981", t: 0.04 },
-        { id: "H2", name: "FITK & Administrasi", desc: "Sisi selatan Gedung 5 & 6", color: "#A855F7", t: 0.16 },
-        { id: "H3", name: "Fakultas Syariah & Hukum (FSH)", desc: "Sisi selatan Gedung 9", color: "#EA580C", t: 0.30 },
-        { id: "H4", name: "FDIKOM & FU", desc: "Sisi selatan Gedung 10", color: "#B91C1C", t: 0.39 },
-        { id: "H5", name: "FST & Perpustakaan Lama", desc: "Dekat Gedung 13 & 11", color: "#0284C7", t: 0.51 },
-        { id: "H6", name: "Perpustakaan Utama", desc: "Sisi utara Plot P & dekat 12", color: "#0D9488", t: 0.70 },
-        { id: "H7", name: "Masjid Al-Jami'ah & Auditorium", desc: "Jalan utara dekat 15 / 4 / 3", color: "#B45309", t: 0.85 }
-      ];
-
-      STOPS.forEach((st, idx) => {
-        st.idx = idx;
-        st.dist = st.t * totalLen;
-        const p = sampleAtDist(st.dist);
-        st.x = p.x;
-        st.y = p.y;
-        st.angleDeg = p.angleDeg;
-      });
-
-      const BUILDINGS = [
-        { id: "1", name: "Gedung Fak. Dirasah Islamiyah (FDI)", color: "#65A30D", stop: "H1", cx: 909, cy: 163 },
-        { id: "2", name: "Gedung Rektorat (Sayap Timur)", color: "#EA580C", stop: "H1", cx: 923, cy: 320 },
-        { id: "3", name: "Gedung Auditorium Harun Nasution", color: "#DB2777", stop: "H7", cx: 799, cy: 317 },
-        { id: "4", name: "Gedung FKIK", color: "#0284C7", stop: "H7", cx: 765, cy: 234 },
-        { id: "5", name: "Gedung Administrasi", color: "#A855F7", stop: "H2", cx: 812, cy: 492 },
-        { id: "6", name: "Gedung Fak. Ilmu Tarbiyah & Keguruan (FITK)", color: "#F97316", stop: "H2", cx: 804, cy: 446 },
-        { id: "7", name: "Gedung Aula Madya", color: "#9B9B68", stop: "H7", cx: 730, cy: 393 },
-        { id: "8", name: "Gedung Student Center", color: "#0891B2", stop: "H7", cx: 566, cy: 438 },
-        { id: "M", name: "Masjid Al-Jami'ah", color: "#8C7A2F", stop: "H7", cx: 628, cy: 439 },
-        { id: "9", name: "Fakultas Syariah dan Hukum (FSH)", color: "#EA580C", stop: "H3", cx: 563, cy: 552 },
-        { id: "10", name: "FDIKOM & FU (Fak. Dakwah & Ilmu Komunikasi & Fak. Ushuluddin)", color: "#B91C1C", stop: "H4", cx: 439, cy: 608 },
-        { id: "P", name: "Perpustakaan Utama", color: "#0D9488", stop: "H6", cx: 436, cy: 492 },
-        { id: "11", name: "Gedung Perpustakaan Lama", color: "#0369A1", stop: "H5", cx: 316, cy: 589 },
-        { id: "12", name: "Gedung Laboratorium", color: "#0F766E", stop: "H6", cx: 294, cy: 521 },
-        { id: "13", name: "Gedung Fak. Sains & Teknologi (FST) & FEB/FISIP", color: "#DC2626", stop: "H5", cx: 182, cy: 616 },
-        { id: "14", name: "Pump Room", color: "#1E3A8A", stop: "H6", cx: 501, cy: 428 },
-        { id: "15", name: "Gudang", color: "#64748B", stop: "H7", cx: 572, cy: 334 },
-        { id: "16", name: "Wisma Usaha", color: "#D97706", stop: "H2", cx: 1010, cy: 636 }
-      ];
-
-      /* =====================================================================
-         3. ARMADA BILIS (TEPAT 2 UNIT: BL-01 & BL-02, 16 KURSI K01–K16)
-         ===================================================================== */
-      function createSeats(initialOccupied) {
-        return Array.from({ length: 16 }, (_, i) => ({
-          code: "K" + String(i + 1).padStart(2, "0"),
-          priority: i < 2,
-          occupied: i >= 2 && i < 2 + initialOccupied,
-          booked: false,
-          selected: false
-        }));
-      }
-
-      const BUSES = [
-        {
-          id: "BL-01",
-          name: "Emerald EV",
-          color: "#10B981",
-          dist: STOPS[0].dist,        // Mulai tepat di H1
-          mode: "loop",               // 'loop' | 'dispatch' | 'standby'
-          targetStopId: null,
-          standbyTimer: 0,
-          dwellTimer: 0,
-          currentStopId: "H1",
-          lastStopIdx: 0,
-          battery: 94,
-          seats: createSeats(5),
-          x: STOPS[0].x,
-          y: STOPS[0].y,
-          angleDeg: STOPS[0].angleDeg
-        },
-        {
-          id: "BL-02",
-          name: "Sky Blue EV",
-          color: "#0284C7",
-          dist: STOPS[4].dist,        // Mulai tepat di H5
-          mode: "loop",
-          targetStopId: null,
-          standbyTimer: 0,
-          dwellTimer: 0,
-          currentStopId: "H5",
-          lastStopIdx: 4,
-          battery: 88,
-          seats: createSeats(7),
-          x: STOPS[4].x,
-          y: STOPS[4].y,
-          angleDeg: STOPS[4].angleDeg
-        }
-      ];
-
-      // Kecepatan dasar: 1 putaran penuh ≈ 42 detik pada kecepatan 1x
-      const BASE_SPEED = totalLen / 42;
-      const DWELL_DURATION = 2.5; // detik berhenti per halte
-
       const state = {
+        routeDir: 1, // +1 = CCW (sesuai denah resmi UIN Jakarta), -1 = CW
+        dashOffset: 0,
         isPlaying: true,
         speedMult: 1,
         followBusId: null,
@@ -1482,8 +1320,136 @@
         fpsLast: 0
       };
 
+      function wrapDist(d) {
+        return ((d % totalLen) + totalLen) % totalLen;
+      }
+
+      // Sampling posisi & sudut tangen searah routeDir (+1 CCW atau -1 CW)
+      function sampleAtDist(dist, dir = state.routeDir) {
+        const d = wrapDist(dist);
+        const p1 = routePath.getPointAtLength(d);
+        const p2 = routePath.getPointAtLength(wrapDist(d + dir * 4));
+        const angleDeg = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
+        return { x: p1.x, y: p1.y, angleDeg, dist: d };
+      }
+
+      // Jarak maju sepanjang rute mengikuti arah aktif routeDir
+      function forwardDist(fromD, toD, dir = state.routeDir) {
+        const raw = dir === 1 ? (toD - fromD) : (fromD - toD);
+        return wrapDist(raw);
+      }
+
+      // Bangun path highlight dari posisi bus menuju halte tujuan searah routeDir
+      function buildSegmentD(fromD, toD, dir = state.routeDir) {
+        const span = forwardDist(fromD, toD, dir);
+        if (span < 4) return "";
+        const steps = Math.max(8, Math.ceil(span / 18));
+        let d = "";
+        for (let i = 0; i <= steps; i++) {
+          const dist = wrapDist(fromD + dir * (span * i) / steps);
+          const pt = routePath.getPointAtLength(dist);
+          d += (i === 0 ? "M " : "L ") + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + " ";
+        }
+        return d;
+      }
+
       /* =====================================================================
-         4. HELPER DOM SVG (FAIL-SAFE)
+         3. DATA 7 HALTE BERURUTAN CCW (DIHITUNG OTOMATIS DARI getPointAtLength)
+         ===================================================================== */
+      const STOPS = [
+        { id: "H1", name: "Gerbang Utama / FDI & Rektorat", desc: "Gd. 1 & 2, Jl. Ir. H. Juanda", color: "#10B981", t: 0.00 },
+        { id: "H2", name: "Auditorium & FKIK", desc: "Gd. 3 & 4 (sisi utara)", color: "#0284C7", t: 0.13 },
+        { id: "H3", name: "Masjid Al-Jami'ah & Student Center", desc: "Gd. 8 & Masjid (akses utara)", color: "#B45309", t: 0.24 },
+        { id: "H4", name: "Perpustakaan Utama & Lab", desc: "Plot P (Perpus Utama) & Gd. 12", color: "#E11D48", t: 0.35 },
+        { id: "H5", name: "Fakultas Sains & Teknologi (FST)", desc: "Gd. 13 (ujung barat daya)", color: "#DC2626", t: 0.49 },
+        { id: "H6", name: "Perpustakaan Lama & FDIKOM–FU", desc: "Gd. 11 & Gd. 10 (sisi selatan)", color: "#7C3AED", t: 0.66 },
+        { id: "H7", name: "FSH & Gedung Administrasi", desc: "Gd. 9 & Gd. 5 (sisi selatan)", color: "#EA580C", t: 0.81 }
+      ];
+
+      STOPS.forEach((st, idx) => {
+        st.idx = idx;
+        st.dist = st.t * totalLen;
+        const p = sampleAtDist(st.dist, 1);
+        st.x = p.x;
+        st.y = p.y;
+      });
+
+      function getOrderedStops() {
+        if (state.routeDir === 1) return STOPS;
+        // CW: H1 -> H7 -> H6 -> H5 -> H4 -> H3 -> H2
+        return [STOPS[0], STOPS[6], STOPS[5], STOPS[4], STOPS[3], STOPS[2], STOPS[1]];
+      }
+
+      const BUILDINGS = [
+        { id: "1", name: "Gedung Fakultas Dirasah Islamiyah (FDI)", color: "#65A30D", stop: "H1", cx: 888, cy: 201 },
+        { id: "2", name: "Gedung Rektorat (Dua Sayap)", color: "#EA580C", stop: "H1", cx: 896, cy: 330 },
+        { id: "3", name: "Gedung Auditorium", color: "#DB2777", stop: "H2", cx: 780, cy: 340 },
+        { id: "4", name: "Gedung FKIK", color: "#0284C7", stop: "H2", cx: 769, cy: 258 },
+        { id: "5", name: "Gedung Administrasi", color: "#A855F7", stop: "H7", cx: 810, cy: 492 },
+        { id: "6", name: "Gedung Fak. Ilmu Tarbiyah & Keguruan (FITK)", color: "#F97316", stop: "H7", cx: 795, cy: 440 },
+        { id: "7", name: "Gedung Aula Madya", color: "#9B9B68", stop: "H2", cx: 706, cy: 395 },
+        { id: "8", name: "Gedung Student Center", color: "#0891B2", stop: "H3", cx: 524, cy: 440 },
+        { id: "M", name: "Masjid Al-Jami'ah", color: "#8C7A2F", stop: "H3", cx: 587, cy: 430 },
+        { id: "9", name: "Fakultas Syariah dan Hukum (FSH)", color: "#EA580C", stop: "H7", cx: 553, cy: 524 },
+        { id: "10", name: "FDIKOM & FU (Dakwah, Komunikasi & Ushuluddin)", color: "#B91C1C", stop: "H6", cx: 431, cy: 585 },
+        { id: "P", name: "Perpustakaan Utama", color: "#E11D48", stop: "H4", cx: 396, cy: 503 },
+        { id: "11", name: "Gedung Perpustakaan Lama", color: "#0369A1", stop: "H6", cx: 292, cy: 585 },
+        { id: "12", name: "Gedung Laboratorium", color: "#0F766E", stop: "H4", cx: 289, cy: 521 },
+        { id: "13", name: "Fakultas Sains & Teknologi (FST) & FEIS", color: "#DC2626", stop: "H5", cx: 183, cy: 581 },
+        { id: "14", name: "Pump Room", color: "#1E3A8A", stop: "H4", cx: 473, cy: 442 },
+        { id: "15", name: "Gudang", color: "#64748B", stop: "H3", cx: 645, cy: 356 },
+        { id: "16", name: "Wisma Usaha", color: "#D97706", stop: "H7", cx: 1026, cy: 612 }
+      ];
+
+      /* =====================================================================
+         4. TEPAT 2 ARMADA BILIS (BL-01 & BL-02, 16 KURSI K01–K16)
+         ===================================================================== */
+      function createSeats(initialOccupied) {
+        return Array.from({ length: 16 }, (_, i) => ({
+          code: "K" + String(i + 1).padStart(2, "0"),
+          priority: i < 2,
+          occupied: i >= 2 && i < 2 + initialOccupied,
+          booked: false,
+          selected: false
+        }));
+      }
+
+      const BUSES = [
+        {
+          id: "BL-01",
+          name: "Emerald EV",
+          color: "#10B981",
+          dist: STOPS[0].dist, // Mulai di dekat H1
+          operating: true,
+          mode: "loop",        // 'loop' | 'dispatch'
+          targetStopId: null,
+          dwellTimer: 0,
+          currentStopId: "H1",
+          lastStopIdx: 0,
+          battery: 94,
+          seats: createSeats(5)
+        },
+        {
+          id: "BL-02",
+          name: "Sky Blue EV",
+          color: "#0284C7",
+          dist: STOPS[3].dist, // Mulai di dekat H4 (Perpustakaan Utama)
+          operating: true,
+          mode: "loop",
+          targetStopId: null,
+          dwellTimer: 0,
+          currentStopId: "H4",
+          lastStopIdx: 3,
+          battery: 88,
+          seats: createSeats(2)
+        }
+      ];
+
+      const BASE_SPEED = totalLen / 42;
+      const DWELL_DURATION = 2.6;
+
+      /* =====================================================================
+         5. RENDER ELEMEN SVG (CHEVRON DINAMIS, POHON, HALTE, BUS ANTI-KEBALIK)
          ===================================================================== */
       const SVG_NS = "http://www.w3.org/2000/svg";
       function mkSvg(tag, attrs = {}) {
@@ -1492,42 +1458,62 @@
         return el;
       }
 
-      // Render pepohonan berlapis
+      // Render Panah/Chevron Sepanjang ROUTE_D (update otomatis saat routeDir berubah!)
+      const chevronsLayer = document.getElementById("chevrons-layer");
+      function renderRouteChevrons() {
+        chevronsLayer.innerHTML = "";
+        const spacing = 92;
+        for (let d = 40; d < totalLen - 20; d += spacing) {
+          const p = sampleAtDist(d, state.routeDir);
+          const g = mkSvg("g", {
+            transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.angleDeg.toFixed(1)})`
+          });
+          // Segitiga/chevron penunjuk arah menghadap +X (searah tangen)
+          g.appendChild(mkSvg("polygon", {
+            points: "-4,-4.5 5,0 -4,4.5 -1.5,0",
+            style: "fill: var(--chevron-fill)",
+            opacity: "0.85"
+          }));
+          chevronsLayer.appendChild(g);
+        }
+      }
+
+      // Render Pepohonan Berlapis
       const treesLayer = document.getElementById("trees-layer");
       const TREE_COORDS = [
-        [850, 152], [835, 170], [872, 200], [872, 252], [872, 310], [872, 368],
-        [758, 398], [786, 398], [816, 398], [848, 398],
-        [526, 390], [506, 405], [472, 420],
-        [118, 636], [134, 658], [154, 676],
-        [692, 528], [674, 540], [380, 560], [362, 578],
-        [960, 594], [976, 610], [1038, 535], [1042, 470], [1042, 390], [1042, 280]
+        [835, 198], [848, 256], [848, 308], [848, 360],
+        [744, 400], [776, 400], [808, 400], [840, 400],
+        [480, 408], [456, 424], [430, 440],
+        [152, 650], [180, 652], [208, 652],
+        [640, 526], [628, 540], [344, 560],
+        [980, 535], [1012, 502], [1012, 435], [1012, 360], [1012, 260]
       ];
       TREE_COORDS.forEach(([x, y]) => {
         const g = mkSvg("g");
-        g.appendChild(mkSvg("circle", { cx: x + 2, cy: y + 3, r: 7.2, fill: "#064E3B", opacity: 0.24 }));
-        g.appendChild(mkSvg("circle", { cx: x, cy: y, r: 7, fill: "#15803D" }));
-        g.appendChild(mkSvg("circle", { cx: x - 2, cy: y - 2, r: 3.1, fill: "#4ADE80", opacity: 0.55 }));
+        g.appendChild(mkSvg("circle", { cx: x + 2, cy: y + 3, r: 6.8, fill: "#064E3B", opacity: 0.24 }));
+        g.appendChild(mkSvg("circle", { cx: x, cy: y, r: 6.5, fill: "#15803D" }));
+        g.appendChild(mkSvg("circle", { cx: x - 1.8, cy: y - 1.8, r: 2.8, fill: "#4ADE80", opacity: 0.55 }));
         treesLayer.appendChild(g);
       });
 
-      // Render Zebra Cross & Pin Halte H1–H7 (100% tepat di centerline!)
+      // Render Zebra Cross & Pin Halte H1–H7
       const cwLayer = document.getElementById("crosswalks-layer");
       const stopsLayer = document.getElementById("stops-layer");
       const radarLayer = document.getElementById("stop-radar-layer");
       const stopTargetRings = {};
 
       STOPS.forEach((st) => {
-        // Zebra cross
+        const p = sampleAtDist(st.dist, 1);
         const cw = mkSvg("g", {
-          transform: `translate(${st.x.toFixed(1)},${st.y.toFixed(1)}) rotate(${st.angleDeg.toFixed(1)})`,
-          opacity: 0.72
+          transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.angleDeg.toFixed(1)})`,
+          opacity: 0.66
         });
         for (let offset = -9; offset <= 9; offset += 4.5) {
-          cw.appendChild(mkSvg("rect", { x: 15, y: offset - 1.2, width: 9, height: 2.4, rx: 0.6, fill: "#FFFFFF" }));
+          cw.appendChild(mkSvg("rect", { x: 15, y: offset - 1.1, width: 8.5, height: 2.2, rx: 0.6, fill: "#FFFFFF" }));
         }
         cwLayer.appendChild(cw);
 
-        // Target indicator ring (visible when dispatched as TUJUAN)
+        // Target indicator ring
         const targetGroup = mkSvg("g", {
           transform: `translate(${st.x.toFixed(1)},${st.y.toFixed(1)})`,
           class: "hidden"
@@ -1541,7 +1527,7 @@
         radarLayer.appendChild(targetGroup);
         stopTargetRings[st.id] = targetGroup;
 
-        // Pin Halte H1–H7
+        // Pin Halte
         const g = mkSvg("g", {
           transform: `translate(${st.x.toFixed(1)},${st.y.toFixed(1)})`,
           style: "cursor:pointer;"
@@ -1567,14 +1553,10 @@
           class: "radar-ring"
         });
         radarLayer.appendChild(ring);
-        setTimeout(() => {
-          if (ring.parentNode) ring.parentNode.removeChild(ring);
-        }, 1650);
+        setTimeout(() => { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 1650);
       }
 
-      /* =====================================================================
-         5. STRUKTUR BUS FAIL-SAFE (bus-anchor > bus-body | bus-label-anchor)
-         ===================================================================== */
+      // Render Sprite Bus EV (Depan di +X dengan lampu depan & cone, Belakang di -X dengan lampu rem!)
       const busesLayer = document.getElementById("buses-layer");
       const labelsLayer = document.getElementById("buses-label-layer");
       const busDom = {};
@@ -1583,41 +1565,36 @@
         const anchor = mkSvg("g", { class: "bus-anchor", style: "cursor:pointer;" });
         const body = mkSvg("g", { class: "bus-body" });
 
-        // Kerucut Lampu Depan (Night Mode)
+        // Sorotan Lampu Depan / Headlight Cone menghadap +X (Mode Malam)
         body.appendChild(mkSvg("polygon", {
-          points: "19,-7 68,-26 68,26 19,7",
+          points: "20,-7 68,-26 68,26 20,7",
           fill: bus.id === "BL-01" ? "url(#cone-bl1)" : "url(#cone-bl2)",
           class: "headlight-cone"
         }));
 
-        // Bayangan bodi
-        body.appendChild(mkSvg("rect", {
-          x: -20, y: -9, width: 42, height: 22, rx: 7,
-          fill: "#0F172A", opacity: 0.25
-        }));
+        // Bayangan
+        body.appendChild(mkSvg("rect", { x: -20, y: -9, width: 42, height: 22, rx: 7, fill: "#0F172A", opacity: 0.26 }));
 
-        // Bodi utama bis listrik top-down
+        // Bodi utama
         body.appendChild(mkSvg("rect", {
           x: -21, y: -11, width: 42, height: 22, rx: 6.5,
           fill: bus.color, stroke: "#FFFFFF", "stroke-width": 2.2
         }));
 
-        // Kaca depan gelap
-        body.appendChild(mkSvg("rect", { x: 8, y: -7.5, width: 7.5, height: 15, rx: 2, fill: "#0F172A", opacity: 0.82 }));
-        // Kaca belakang
+        // Kaca depan melengkung (+X)
+        body.appendChild(mkSvg("path", { d: "M 8,-8 L 14,-7 Q 17,0 14,7 L 8,8 Z", fill: "#0F172A", opacity: 0.85 }));
+        // Kaca belakang (-X)
         body.appendChild(mkSvg("rect", { x: -16, y: -7, width: 4, height: 14, rx: 1.5, fill: "#0F172A", opacity: 0.6 }));
         // Panel surya atap
         body.appendChild(mkSvg("rect", { x: -9, y: -5.5, width: 14, height: 11, rx: 2, fill: "#1E293B", opacity: 0.45 }));
-        body.appendChild(mkSvg("line", { x1: -2, y1: -5.5, x2: -2, y2: 5.5, stroke: "#E2E8F0", "stroke-width": 0.8, opacity: 0.6 }));
-        body.appendChild(mkSvg("line", { x1: -9, y1: 0, x2: 5, y2: 0, stroke: "#E2E8F0", "stroke-width": 0.8, opacity: 0.6 }));
 
-        // Lampu depan
+        // 2 Lampu Depan (+X)
         body.appendChild(mkSvg("circle", { cx: 20, cy: -6.5, r: 1.8, fill: "#FEF9C3" }));
         body.appendChild(mkSvg("circle", { cx: 20, cy: 6.5, r: 1.8, fill: "#FEF9C3" }));
 
-        // Lampu rem merah (menyala saat berhenti di halte)
-        const brL = mkSvg("circle", { cx: -20.5, cy: -6.5, r: 2.2, fill: "#EF4444", opacity: 0 });
-        const brR = mkSvg("circle", { cx: -20.5, cy: 6.5, r: 2.2, fill: "#EF4444", opacity: 0 });
+        // 2 Lampu Rem Merah (-X)
+        const brL = mkSvg("circle", { cx: -20.5, cy: -6.5, r: 2.3, fill: "#EF4444", opacity: 0 });
+        const brR = mkSvg("circle", { cx: -20.5, cy: 6.5, r: 2.3, fill: "#EF4444", opacity: 0 });
         body.appendChild(brL);
         body.appendChild(brR);
 
@@ -1628,16 +1605,16 @@
         });
         busesLayer.appendChild(anchor);
 
-        // Label tegak terpisah (tidak ikut berotasi!)
+        // Label Tegak Terpisah (TIDAK ikut berotasi!)
         const labelAnchor = mkSvg("g", { class: "bus-label-anchor", style: "cursor:pointer;" });
         labelAnchor.appendChild(mkSvg("rect", {
-          x: -48, y: -10, width: 96, height: 19, rx: 9.5,
+          x: -44, y: -10, width: 88, height: 19, rx: 9.5,
           fill: "#0F172A", stroke: bus.color, "stroke-width": 1.6, filter: "url(#softDrop)"
         }));
         const txt = mkSvg("text", {
           "text-anchor": "middle",
           y: 3.1,
-          "font-size": 8.6,
+          "font-size": 8.8,
           "font-weight": 800,
           fill: "#FFFFFF"
         });
@@ -1652,7 +1629,7 @@
       });
 
       /* =====================================================================
-         6. LOGIKA KURSI, ETA, RUTE & DISPATCH
+         6. LOGIKA KURSI, ETA, DISPATCH, & SAKELAR BALIK ARAH
          ===================================================================== */
       function countFreeSeats(bus) {
         return bus.seats.filter((s) => !s.occupied && !s.booked).length;
@@ -1662,24 +1639,13 @@
         let best = STOPS[0];
         let bestD = Infinity;
         for (const st of STOPS) {
-          const d = forwardDist(bus.dist, st.dist);
-          if (d > 8 && d < bestD) {
+          const d = forwardDist(bus.dist, st.dist, state.routeDir);
+          if (d > 6 && d < bestD) {
             bestD = d;
             best = st;
           }
         }
         return { stop: best, dist: bestD };
-      }
-
-      function getRouteChain(fromIdx, toIdx) {
-        const chain = [];
-        let cur = fromIdx;
-        for (let i = 0; i < STOPS.length; i++) {
-          chain.push(STOPS[cur].id);
-          if (cur === toIdx) break;
-          cur = (cur + 1) % STOPS.length;
-        }
-        return chain;
       }
 
       function exchangePassengers(bus) {
@@ -1704,43 +1670,60 @@
         return { board, drop };
       }
 
+      function updateHeaderStatus() {
+        const activeCount = BUSES.filter((b) => b.operating).length;
+        const dirText = state.routeDir === 1 ? "CCW" : "CW";
+        document.getElementById("live-status-text").textContent = `${activeCount}/2 Beroperasi • Arah ${dirText}`;
+      }
+
+      function toggleRouteDirection() {
+        state.routeDir = state.routeDir === 1 ? -1 : 1;
+        const btn = document.getElementById("btn-toggle-dir");
+        if (state.routeDir === 1) {
+          btn.textContent = "↺ CCW (Asli UIN)";
+          btn.classList.remove("is-cw");
+          showToast("Arah rute: ↺ CCW (Berlawanan Jarum Jam — Asli UIN Jakarta)");
+        } else {
+          btn.textContent = "↻ CW (Terbalik)";
+          btn.classList.add("is-cw");
+          showToast("Arah rute dibalik: ↻ CW (Searah Jarum Jam)");
+        }
+        renderRouteChevrons();
+        updateActiveSegmentVisual();
+        updateHeaderStatus();
+        renderArmada();
+        renderHalte();
+        if (state.selectedStopId) updateStopPopupEtas(state.selectedStopId);
+      }
+
       function dispatchBusToStop(busId, stopId) {
         const bus = BUSES.find((b) => b.id === busId);
         const stop = STOPS.find((s) => s.id === stopId);
         if (!bus || !stop) return;
-
+        bus.operating = true;
         bus.mode = "dispatch";
         bus.targetStopId = stop.id;
-        bus.standbyTimer = 0;
         bus.dwellTimer = 0;
-
-        const chain = getRouteChain(bus.lastStopIdx, stop.idx);
-        showToast(`${bus.id} dikirim ke ${stop.id} (${chain.join(" → ")})`);
         updateActiveSegmentVisual();
+        updateHeaderStatus();
         renderArmada();
-        if (state.selectedStopId) openStopPopup(state.selectedStopId);
+        showToast(`${bus.id} dikirim ke ${stop.id} (${stop.name})`);
       }
 
-      function resetAllToLoop() {
-        BUSES.forEach((b) => {
-          b.mode = "loop";
-          b.targetStopId = null;
-          b.standbyTimer = 0;
-        });
-        updateActiveSegmentVisual();
-        showToast("Semua armada kembali ke mode Putar Penuh (Auto-Loop)");
-        renderArmada();
+      function stepBusToStop(busId, step) {
+        const bus = BUSES.find((b) => b.id === busId);
+        if (!bus) return;
+        const nextIdx = (bus.lastStopIdx + step * state.routeDir + STOPS.length) % STOPS.length;
+        dispatchBusToStop(busId, STOPS[nextIdx].id);
       }
 
       function updateActiveSegmentVisual() {
-        // Hide all target rings first
         STOPS.forEach((st) => stopTargetRings[st.id].classList.add("hidden"));
-
-        const dispatched = BUSES.find((b) => b.mode === "dispatch" && b.targetStopId);
+        const dispatched = BUSES.find((b) => b.operating && b.mode === "dispatch" && b.targetStopId);
         if (dispatched) {
           const st = STOPS.find((s) => s.id === dispatched.targetStopId);
           if (st) {
-            activeSegEl.setAttribute("d", buildSegmentD(dispatched.dist, st.dist));
+            activeSegEl.setAttribute("d", buildSegmentD(dispatched.dist, st.dist, state.routeDir));
             activeSegEl.setAttribute("stroke", dispatched.color);
             activeSegEl.classList.remove("hidden");
             stopTargetRings[st.id].classList.remove("hidden");
@@ -1750,15 +1733,8 @@
         activeSegEl.classList.add("hidden");
       }
 
-      function stepBusToStop(busId, delta) {
-        const bus = BUSES.find((b) => b.id === busId);
-        if (!bus) return;
-        const targetIdx = (bus.lastStopIdx + delta + STOPS.length) % STOPS.length;
-        dispatchBusToStop(busId, STOPS[targetIdx].id);
-      }
-
       /* =====================================================================
-         7. ANIMATION LOOP (requestAnimationFrame, FAIL-SAFE)
+         7. ANIMATION LOOP (requestAnimationFrame, ORIENTASI BUS ANTI-KEBALIK)
          ===================================================================== */
       const mapWorld = document.getElementById("map-world");
       function applyMapTransform() {
@@ -1767,7 +1743,6 @@
 
       function focusAt(x, y, z = 1.85) {
         state.followBusId = null;
-        document.getElementById("btn-follow-toggle").textContent = "Ikuti Kamera";
         state.zoom = Math.max(0.7, Math.min(3.5, z));
         state.panX = 590 - x * state.zoom;
         state.panY = 390 - y * state.zoom;
@@ -1779,7 +1754,6 @@
         const dt = Math.min((now - state.lastTime) / 1000, 0.08);
         state.lastTime = now;
 
-        // FPS Counter
         state.fpsFrames++;
         if (now - state.fpsLast >= 1000) {
           document.getElementById("fps-text").textContent = state.fpsFrames + " FPS";
@@ -1790,62 +1764,52 @@
         if (state.isPlaying) {
           const simDt = dt * state.speedMult;
 
+          // Aliran garis putus-putus rute mengikuti routeDir (+1 CCW, -1 CW)
+          state.dashOffset += (state.routeDir === 1 ? -1 : 1) * 34 * simDt;
+          dashPath.setAttribute("stroke-dashoffset", state.dashOffset.toFixed(1));
+
           BUSES.forEach((bus) => {
-            if (bus.mode === "standby") {
-              bus.standbyTimer -= simDt;
-              if (bus.standbyTimer <= 0) {
-                bus.mode = "loop";
-                bus.targetStopId = null;
-                showToast(`${bus.id} kembali melanjutkan rute Auto-Loop`);
-                updateActiveSegmentVisual();
-              }
+            if (!bus.operating) {
+              // Mode parkir/cas: baterai terisi perlahan
+              bus.battery = Math.min(100, bus.battery + simDt * 0.9);
               return;
             }
-
             if (bus.dwellTimer > 0) {
               bus.dwellTimer = Math.max(0, bus.dwellTimer - simDt);
               return;
             }
 
-            // Determine speed (slow down 60px before dispatch target)
             let speed = BASE_SPEED;
             if (bus.mode === "dispatch" && bus.targetStopId) {
               const target = STOPS.find((s) => s.id === bus.targetStopId);
               if (target) {
-                const rem = forwardDist(bus.dist, target.dist);
-                if (rem < 60) {
-                  speed = BASE_SPEED * Math.max(0.32, rem / 60);
-                }
+                const rem = forwardDist(bus.dist, target.dist, state.routeDir);
+                if (rem < 56) speed = BASE_SPEED * Math.max(0.35, rem / 56);
               }
             }
 
             const prevD = bus.dist;
-            bus.dist = (bus.dist + speed * simDt) % totalLen;
-            bus.battery = Math.max(15, bus.battery - simDt * 0.035);
+            bus.dist = wrapDist(bus.dist + state.routeDir * speed * simDt);
+            bus.battery = Math.max(12, bus.battery - simDt * 0.03);
 
-            // Check stop arrival (robust wrap-around check)
+            // Deteksi melintasi halte searah routeDir
             for (const st of STOPS) {
-              const crossed =
-                (prevD < st.dist && bus.dist >= st.dist) ||
-                (prevD > bus.dist && (st.dist > prevD || st.dist <= bus.dist));
-
-              if (crossed) {
+              const prevFwd = forwardDist(prevD, st.dist, state.routeDir);
+              const curFwd = forwardDist(bus.dist, st.dist, state.routeDir);
+              if (prevFwd > 0 && prevFwd < 45 && curFwd > totalLen - 45) {
                 bus.dist = st.dist;
                 bus.currentStopId = st.id;
                 bus.lastStopIdx = st.idx;
+                bus.dwellTimer = DWELL_DURATION;
                 spawnStopRadar(st, bus.color);
-
+                const res = exchangePassengers(bus);
                 if (bus.mode === "dispatch" && bus.targetStopId === st.id) {
-                  const res = exchangePassengers(bus);
-                  bus.mode = "standby";
-                  bus.standbyTimer = 6.0;
-                  bus.dwellTimer = 0;
-                  showToast(`${bus.id} sampai di tujuan: ${st.id} ${st.name} (naik ${res.board}, turun ${res.drop})`);
+                  bus.mode = "loop";
+                  bus.targetStopId = null;
                   updateActiveSegmentVisual();
+                  showToast(`${bus.id} tiba di tujuan ${st.id} (naik ${res.board}, turun ${res.drop})`);
                 } else {
-                  bus.dwellTimer = DWELL_DURATION;
-                  const res = exchangePassengers(bus);
-                  showToast(`${bus.id} tiba di ${st.id} • ${st.name.split(" ")[0]} (naik ${res.board}, turun ${res.drop})`);
+                  showToast(`${bus.id} di ${st.id} (naik ${res.board}, turun ${res.drop})`);
                 }
                 break;
               }
@@ -1853,46 +1817,43 @@
           });
         }
 
-        // Update SVG Bus Positions via setAttribute ONLY
+        // Update SVG Transform Bus (translate terpisah dari rotate!)
         BUSES.forEach((bus) => {
-          const p = sampleAtDist(bus.dist);
-          bus.x = p.x;
-          bus.y = p.y;
-          bus.angleDeg = p.angleDeg;
-
+          const p = sampleAtDist(bus.dist, state.routeDir);
           const dom = busDom[bus.id];
           dom.anchor.setAttribute("transform", `translate(${p.x.toFixed(2)},${p.y.toFixed(2)})`);
           dom.body.setAttribute("transform", `rotate(${p.angleDeg.toFixed(2)})`);
           dom.labelAnchor.setAttribute("transform", `translate(${p.x.toFixed(2)},${(p.y - 28).toFixed(2)})`);
+          dom.anchor.setAttribute("opacity", bus.operating ? "1" : "0.52");
 
           const free = countFreeSeats(bus);
-          dom.txt.textContent = `⚡ ${bus.id} • ${free} kursi`;
+          dom.txt.textContent = bus.operating ? `${bus.id} • ${free}` : `${bus.id} • Cas`;
 
-          const braking = bus.dwellTimer > 0 || bus.mode === "standby";
+          const braking = !bus.operating || bus.dwellTimer > 0;
           dom.brL.setAttribute("opacity", braking ? "1" : "0");
           dom.brR.setAttribute("opacity", braking ? "1" : "0");
         });
 
-        // Update active dispatch neon segment smoothly
-        const dispatched = BUSES.find((b) => b.mode === "dispatch" && b.targetStopId);
+        // Update active segment highlight
+        const dispatched = BUSES.find((b) => b.operating && b.mode === "dispatch" && b.targetStopId);
         if (dispatched) {
           const st = STOPS.find((s) => s.id === dispatched.targetStopId);
-          if (st) activeSegEl.setAttribute("d", buildSegmentD(dispatched.dist, st.dist));
+          if (st) activeSegEl.setAttribute("d", buildSegmentD(dispatched.dist, st.dist, state.routeDir));
         }
 
         // Follow camera
         if (state.followBusId) {
           const target = BUSES.find((b) => b.id === state.followBusId);
           if (target) {
+            const p = sampleAtDist(target.dist, state.routeDir);
             state.zoom = Math.max(state.zoom, 1.55);
-            state.panX = 590 - target.x * state.zoom;
-            state.panY = 390 - target.y * state.zoom;
+            state.panX = 590 - p.x * state.zoom;
+            state.panY = 390 - p.y * state.zoom;
             applyMapTransform();
           }
         }
 
-        // Throttled Sidebar UI refresh
-        if (now - state.lastUiTime > 200) {
+        if (now - state.lastUiTime > 220) {
           state.lastUiTime = now;
           if (state.activeTab === "armada") renderArmada();
           if (state.activeTab === "halte") renderHalte();
@@ -1907,30 +1868,30 @@
          ===================================================================== */
       function renderArmada() {
         const container = document.getElementById("view-armada");
+        const ordered = getOrderedStops();
         container.innerHTML = BUSES.map((bus) => {
           const next = getNextStop(bus);
           const free = countFreeSeats(bus);
           const occ = 16 - free;
-          const progressPct = ((bus.dist / totalLen) * 100).toFixed(1);
           const etaSec = Math.round(next.dist / BASE_SPEED);
+          const curIdxInOrdered = ordered.findIndex((s) => s.id === STOPS[bus.lastStopIdx].id);
+          const pct = curIdxInOrdered >= 0 ? Math.round((curIdxInOrdered / (ordered.length - 1)) * 100) : 0;
 
-          let statusTxt = `Berjalan menuju ${next.stop.id}`;
+          let statusTxt = `Menuju ${next.stop.id}`;
           let statusCls = "st-moving";
-          if (bus.mode === "standby") {
-            statusTxt = `Siaga di ${bus.currentStopId} (${Math.ceil(bus.standbyTimer)}d)`;
-            statusCls = "st-standby";
+          if (!bus.operating) {
+            statusTxt = `Parkir / Cas (${Math.round(bus.battery)}%)`;
+            statusCls = "st-parked";
           } else if (bus.dwellTimer > 0) {
             statusTxt = `Berhenti di ${bus.currentStopId}`;
             statusCls = "st-dwell";
           } else if (bus.mode === "dispatch" && bus.targetStopId) {
-            statusTxt = `Menuju tujuan ${bus.targetStopId}`;
+            statusTxt = `Dispatch ke ${bus.targetStopId}`;
             statusCls = "st-dispatch";
           }
 
-          const segText = `${STOPS[bus.lastStopIdx].id} → ${bus.mode === "dispatch" && bus.targetStopId ? bus.targetStopId : next.stop.id}`;
-
-          const dotsHtml = STOPS.map((st) => {
-            const passed = bus.dist >= st.dist - 6;
+          const dotsHtml = ordered.map((st, idx) => {
+            const passed = idx <= curIdxInOrdered;
             const isTarget = bus.mode === "dispatch" && bus.targetStopId === st.id;
             return `<button type="button" data-dispatch="${bus.id}:${st.id}" class="mini-dot ${passed ? "passed" : ""} ${isTarget ? "is-target" : ""}" style="${passed ? `background:${bus.color}` : ""}" title="Kirim ${bus.id} ke ${st.id}">${st.id.replace("H", "")}</button>`;
           }).join("");
@@ -1946,48 +1907,57 @@
                   </div>
                 </div>
                 <div class="mono" style="text-align:right;font-size:11px;">
-                  <div style="font-weight:800;">⚡ ${Math.round(bus.battery)}%</div>
-                  <div style="font-size:10px;color:var(--text-mute)">${segText}</div>
+                  <div style="font-weight:800;">${Math.round(bus.battery)}% EV</div>
+                  <div style="font-size:10px;color:var(--text-mute)">${state.routeDir === 1 ? "↺ CCW" : "↻ CW"}</div>
                 </div>
               </div>
 
-              <div class="mini-stepper" aria-label="Progres rute ${bus.id}">
+              <div class="mini-stepper">
                 <div class="mini-line-bg"></div>
-                <div class="mini-line-fill" style="width:${progressPct}%;background:${bus.color};"></div>
+                <div class="mini-line-fill" style="width:${pct}%;background:${bus.color};"></div>
                 ${dotsHtml}
               </div>
 
               <div class="bus-meta">
-                <span>Kursi kosong: <strong class="mono" style="color:${bus.color}">${free}</strong> / 16 <span style="color:var(--text-mute)">(${occ} terisi)</span></span>
-                <span class="mono" style="font-weight:700;">ETA ${next.stop.id}: ${etaSec}d</span>
+                <span>Kosong: <strong class="mono" style="color:${bus.color}">${free}</strong>/16 (${occ} terisi)</span>
+                <span class="mono" style="font-weight:700;">${bus.operating ? `ETA ${next.stop.id}: ${etaSec}d` : "Siaga"}</span>
               </div>
 
               <div class="bus-actions">
-                <button type="button" class="btn" data-step="${bus.id}:-1" title="Halte sebelumnya">◀ Prev</button>
-                <button type="button" class="btn" data-follow="${bus.id}">Ikuti</button>
-                <button type="button" class="btn" data-step="${bus.id}:1" title="Halte berikutnya">Next ▶</button>
+                <button type="button" class="btn" data-step="${bus.id}:-1" title="Halte sebelumnya">◀</button>
+                <button type="button" class="btn" data-step="${bus.id}:1" title="Halte berikutnya">▶</button>
+                <button type="button" class="btn" data-park="${bus.id}">${bus.operating ? "Parkir" : "Aktifkan"}</button>
                 <button type="button" class="btn solid" style="background:${bus.color}" data-seats="${bus.id}">Kursi</button>
               </div>
             </div>
           `;
         }).join("");
 
-        // Bind card actions
-        container.querySelectorAll("[data-follow]").forEach((btn) => {
-          btn.onclick = () => {
-            state.followBusId = btn.dataset.follow;
-            document.getElementById("btn-follow-toggle").textContent = `Mengunci ${state.followBusId}`;
-            showToast(`Kamera mengikuti ${state.followBusId}`);
-          };
-        });
-        container.querySelectorAll("[data-seats]").forEach((btn) => {
-          btn.onclick = () => openSeatModal(btn.dataset.seats);
-        });
         container.querySelectorAll("[data-step]").forEach((btn) => {
           btn.onclick = () => {
             const [id, d] = btn.dataset.step.split(":");
             stepBusToStop(id, Number(d));
           };
+        });
+        container.querySelectorAll("[data-park]").forEach((btn) => {
+          btn.onclick = () => {
+            const bus = BUSES.find((b) => b.id === btn.dataset.park);
+            if (!bus) return;
+            bus.operating = !bus.operating;
+            if (!bus.operating) {
+              bus.mode = "loop";
+              bus.targetStopId = null;
+              updateActiveSegmentVisual();
+              showToast(`${bus.id} dinonaktifkan (Parkir / Cas)`);
+            } else {
+              showToast(`${bus.id} kembali beroperasi!`);
+            }
+            updateHeaderStatus();
+            renderArmada();
+          };
+        });
+        container.querySelectorAll("[data-seats]").forEach((btn) => {
+          btn.onclick = () => openSeatModal(btn.dataset.seats);
         });
         container.querySelectorAll("[data-dispatch]").forEach((btn) => {
           btn.onclick = () => {
@@ -1999,28 +1969,24 @@
 
       function renderHalte() {
         const container = document.getElementById("view-halte");
-        container.innerHTML = STOPS.map((st) => {
-          const e1 = Math.round(forwardDist(BUSES[0].dist, st.dist) / BASE_SPEED);
-          const e2 = Math.round(forwardDist(BUSES[1].dist, st.dist) / BASE_SPEED);
-          const d1 = Math.round(forwardDist(BUSES[0].dist, st.dist));
+        const ordered = getOrderedStops();
+        container.innerHTML = ordered.map((st) => {
+          const e1 = BUSES[0].operating ? `${Math.round(forwardDist(BUSES[0].dist, st.dist, state.routeDir) / BASE_SPEED)}d` : "Off";
+          const e2 = BUSES[1].operating ? `${Math.round(forwardDist(BUSES[1].dist, st.dist, state.routeDir) / BASE_SPEED)}d` : "Off";
           return `
-            <div class="glass-card" style="padding:10px 11px;">
+            <div class="glass-card" style="padding:10px 11px;cursor:pointer;" data-open-stop="${st.id}">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
-                <div style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;" data-open-stop="${st.id}">
+                <div style="display:flex;align-items:flex-start;gap:8px;">
                   <span class="mono" style="padding:3px 7px;border-radius:7px;font-size:10px;font-weight:800;color:#fff;background:${st.color};flex-shrink:0">${st.id}</span>
                   <div>
                     <div style="font-size:12px;font-weight:800;line-height:1.2;">${st.name}</div>
-                    <div style="font-size:10px;color:var(--text-mute);margin-top:2px;">${st.desc} • ${d1}m</div>
+                    <div style="font-size:10px;color:var(--text-mute);margin-top:2px;">${st.desc}</div>
                   </div>
                 </div>
                 <div class="mono" style="text-align:right;font-size:10px;font-weight:800;flex-shrink:0;">
-                  <div style="color:#10B981;">BL-01: ${e1}d</div>
-                  <div style="color:#0284C7;">BL-02: ${e2}d</div>
+                  <div style="color:#10B981;">BL-01: ${e1}</div>
+                  <div style="color:#0284C7;">BL-02: ${e2}</div>
                 </div>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px;">
-                <button type="button" class="btn" style="padding:5px;font-size:10px;background:rgba(16,185,129,0.14);color:#059669;" data-hsend="BL-01:${st.id}">Kirim BL-01</button>
-                <button type="button" class="btn" style="padding:5px;font-size:10px;background:rgba(2,132,199,0.14);color:#0284C7;" data-hsend="BL-02:${st.id}">Kirim BL-02</button>
               </div>
             </div>
           `;
@@ -2029,16 +1995,7 @@
         container.querySelectorAll("[data-open-stop]").forEach((el) => {
           el.onclick = () => {
             const st = STOPS.find((s) => s.id === el.dataset.openStop);
-            if (st) {
-              focusAt(st.x, st.y, 1.85);
-              openStopPopup(st.id);
-            }
-          };
-        });
-        container.querySelectorAll("[data-hsend]").forEach((btn) => {
-          btn.onclick = () => {
-            const [bId, sId] = btn.dataset.hsend.split(":");
-            dispatchBusToStop(bId, sId);
+            if (st) { focusAt(st.x, st.y, 1.85); openStopPopup(st.id); }
           };
         });
       }
@@ -2088,15 +2045,15 @@
       function updateStopPopupEtas(stopId) {
         const st = STOPS.find((s) => s.id === stopId);
         if (!st) return;
-        const html = BUSES.map((b) => {
-          const d = forwardDist(b.dist, st.dist);
+        document.getElementById("sp-etas").innerHTML = BUSES.map((b) => {
+          if (!b.operating) return `<div style="display:flex;justify-content:space-between;" class="mono"><span style="font-weight:700;color:${b.color}">${b.id}</span><span>Parkir/Cas</span></div>`;
+          const d = forwardDist(b.dist, st.dist, state.routeDir);
           const eta = Math.round(d / BASE_SPEED);
           return `<div style="display:flex;justify-content:space-between;" class="mono">
             <span style="font-weight:700;color:${b.color}">${b.id} (${countFreeSeats(b)} kursi)</span>
             <span>${Math.round(d)}m • ${eta}d</span>
           </div>`;
         }).join("");
-        document.getElementById("sp-etas").innerHTML = html;
       }
 
       document.getElementById("sp-close").onclick = () => {
@@ -2135,27 +2092,16 @@
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "seat-btn mono ";
-            if (s.occupied) {
-              btn.className += "seat-occ";
-              btn.disabled = true;
-            } else if (s.booked) {
-              btn.className += "seat-booked";
-            } else if (s.selected) {
-              btn.className += "seat-sel";
-            } else if (s.priority) {
-              btn.className += "seat-prio";
-            } else {
-              btn.className += "seat-free";
-            }
+            if (s.occupied) { btn.className += "seat-occ"; btn.disabled = true; }
+            else if (s.booked) btn.className += "seat-booked";
+            else if (s.selected) btn.className += "seat-sel";
+            else if (s.priority) btn.className += "seat-prio";
+            else btn.className += "seat-free";
             const sub = s.occupied ? "Terisi" : s.booked ? "Batal?" : s.selected ? "Pilihan" : s.priority ? "Prioritas" : "Kosong";
             btn.innerHTML = `<span>${s.code}</span><span style="font-size:8px;font-weight:700;opacity:0.85;margin-top:2px;">${sub}</span>`;
             btn.onclick = () => {
-              if (s.booked) {
-                s.booked = false;
-                showToast(`Reservasi ${s.code} (${bus.id}) dibatalkan`);
-              } else {
-                s.selected = !s.selected;
-              }
+              if (s.booked) { s.booked = false; showToast(`Reservasi ${s.code} (${bus.id}) dibatalkan`); }
+              else { s.selected = !s.selected; }
               renderSeatModal();
               renderArmada();
             };
@@ -2169,17 +2115,11 @@
         const bus = BUSES.find((b) => b.id === state.seatModalBusId);
         if (!bus) return;
         const chosen = bus.seats.filter((s) => s.selected);
-        if (!chosen.length) {
-          showToast("Pilih minimal satu kursi kosong terlebih dahulu");
-          return;
-        }
-        chosen.forEach((s) => {
-          s.booked = true;
-          s.selected = false;
-        });
+        if (!chosen.length) { showToast("Pilih minimal satu kursi kosong terlebih dahulu"); return; }
+        chosen.forEach((s) => { s.booked = true; s.selected = false; });
         document.getElementById("seat-modal").classList.add("hidden");
         renderArmada();
-        showToast(`Reservasi simulasi berhasil: ${chosen.map((s) => s.code).join(", ")} (${bus.id})`);
+        showToast(`Reservasi simulasi: ${chosen.map((s) => s.code).join(", ")} (${bus.id})`);
       };
       document.getElementById("sm-close").onclick = () => document.getElementById("seat-modal").classList.add("hidden");
 
@@ -2210,6 +2150,12 @@
         };
       });
 
+      document.getElementById("btn-toggle-dir").onclick = toggleRouteDirection;
+
+      document.getElementById("btn-dispatch").onclick = () => {
+        dispatchBusToStop(document.getElementById("disp-bus").value, document.getElementById("disp-stop").value);
+      };
+
       document.getElementById("btn-theme").onclick = () => {
         state.theme = state.theme === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", state.theme);
@@ -2217,45 +2163,10 @@
         document.getElementById("ico-sun").classList.toggle("hidden", state.theme === "light");
       };
 
-      document.getElementById("btn-zoom-in").onclick = () => {
-        state.followBusId = null;
-        state.zoom = Math.min(3.5, state.zoom * 1.2);
-        applyMapTransform();
-      };
-      document.getElementById("btn-zoom-out").onclick = () => {
-        state.followBusId = null;
-        state.zoom = Math.max(0.7, state.zoom * 0.82);
-        applyMapTransform();
-      };
-      document.getElementById("btn-zoom-reset").onclick = () => {
-        state.followBusId = null;
-        document.getElementById("btn-follow-toggle").textContent = "Ikuti Kamera";
-        state.zoom = 1;
-        state.panX = 0;
-        state.panY = 0;
-        applyMapTransform();
-      };
-      document.getElementById("btn-sidebar").onclick = () => {
-        document.getElementById("side-panel").classList.toggle("desktop-closed");
-      };
-
-      // Dispatch Bar Controls
-      document.getElementById("btn-dispatch").onclick = () => {
-        const bId = document.getElementById("disp-bus").value;
-        const sId = document.getElementById("disp-stop").value;
-        dispatchBusToStop(bId, sId);
-      };
-      document.getElementById("btn-autoloop").onclick = resetAllToLoop;
-      document.getElementById("btn-follow-toggle").onclick = () => {
-        if (state.followBusId) {
-          state.followBusId = null;
-          document.getElementById("btn-follow-toggle").textContent = "Ikuti Kamera";
-        } else {
-          state.followBusId = document.getElementById("disp-bus").value;
-          document.getElementById("btn-follow-toggle").textContent = `Mengunci ${state.followBusId}`;
-          showToast(`Kamera mengikuti ${state.followBusId}`);
-        }
-      };
+      document.getElementById("btn-zoom-in").onclick = () => { state.followBusId = null; state.zoom = Math.min(3.5, state.zoom * 1.2); applyMapTransform(); };
+      document.getElementById("btn-zoom-out").onclick = () => { state.followBusId = null; state.zoom = Math.max(0.7, state.zoom * 0.82); applyMapTransform(); };
+      document.getElementById("btn-zoom-reset").onclick = () => { state.followBusId = null; state.zoom = 1; state.panX = 0; state.panY = 0; applyMapTransform(); };
+      document.getElementById("btn-sidebar").onclick = () => document.getElementById("side-panel").classList.toggle("desktop-closed");
 
       // Pan & Wheel Zoom
       const vp = document.getElementById("map-viewport");
@@ -2264,7 +2175,6 @@
         state.dragStartX = e.clientX;
         state.dragStartY = e.clientY;
         state.followBusId = null;
-        document.getElementById("btn-follow-toggle").textContent = "Ikuti Kamera";
         vp.setPointerCapture(e.pointerId);
       });
       vp.addEventListener("pointermove", (e) => {
@@ -2288,15 +2198,11 @@
       const sidePanel = document.getElementById("side-panel");
       document.getElementById("sheet-handle").onclick = () => {
         if (sidePanel.classList.contains("sheet-min")) sidePanel.classList.remove("sheet-min");
-        else if (sidePanel.classList.contains("sheet-max")) {
-          sidePanel.classList.remove("sheet-max");
-          sidePanel.classList.add("sheet-min");
-        } else {
-          sidePanel.classList.add("sheet-max");
-        }
+        else if (sidePanel.classList.contains("sheet-max")) { sidePanel.classList.remove("sheet-max"); sidePanel.classList.add("sheet-min"); }
+        else sidePanel.classList.add("sheet-max");
       };
 
-      // Tabs
+      // Segmented Tabs
       const tabsOrder = ["armada", "halte", "gedung"];
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.onclick = () => {
@@ -2310,7 +2216,7 @@
         };
       });
 
-      // Building Tooltips
+      // Tooltips Gedung
       const tt = document.getElementById("tooltip");
       document.querySelectorAll(".bldg-item").forEach((el) => {
         const b = BUILDINGS.find((x) => x.id === el.dataset.id);
@@ -2336,7 +2242,7 @@
         });
       });
 
-      // Quick Search + Keyboard Shortcut (/ or Ctrl+K)
+      // Quick Search (/ atau Ctrl+K)
       const sInput = document.getElementById("quick-search");
       const sResults = document.getElementById("search-results");
       document.addEventListener("keydown", (e) => {
@@ -2347,17 +2253,10 @@
       });
       sInput.addEventListener("input", () => {
         const q = sInput.value.trim().toLowerCase();
-        if (!q) {
-          sResults.classList.add("hidden");
-          return;
-        }
+        if (!q) { sResults.classList.add("hidden"); return; }
         const hits = [
-          ...STOPS.filter((s) => s.id.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)).map((s) => ({
-            type: "stop", id: s.id, label: `${s.id} — ${s.name}`, color: s.color
-          })),
-          ...BUILDINGS.filter((b) => b.id.toLowerCase().includes(q) || b.name.toLowerCase().includes(q)).map((b) => ({
-            type: "bldg", id: b.id, label: `${b.id}. ${b.name}`, color: b.color
-          }))
+          ...STOPS.filter((s) => s.id.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)).map((s) => ({ type: "stop", id: s.id, label: `${s.id} — ${s.name}`, color: s.color })),
+          ...BUILDINGS.filter((b) => b.id.toLowerCase().includes(q) || b.name.toLowerCase().includes(q)).map((b) => ({ type: "bldg", id: b.id, label: `${b.id}. ${b.name}`, color: b.color }))
         ].slice(0, 7);
 
         sResults.innerHTML = hits.length
@@ -2386,6 +2285,8 @@
       /* =====================================================================
          11. BOOT APPLICATION
          ===================================================================== */
+      renderRouteChevrons();
+      updateHeaderStatus();
       renderArmada();
       renderHalte();
       renderGedung();
